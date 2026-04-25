@@ -275,44 +275,17 @@ git commit -m "chore: bootstrap repo with pyproject, license, README"
 
 ---
 
-## Task 2: `.gitignore` + GitHub Actions CI
+## Task 2: GitHub Actions CI
 
 **Files:**
-- Create: `.gitignore`
 - Create: `.github/workflows/ci.yml`
 
-- [ ] **Step 1: Create `.gitignore`**
+(`.gitignore` was bootstrapped on main before worktree setup. Verify it includes Python, editor, OS, .worktrees, .cache, and `!tests/cassettes/` entries; if anything is missing, append it.)
 
-```
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-.venv/
-.mypy_cache/
-.ruff_cache/
-.pytest_cache/
-.coverage
-htmlcov/
-*.egg-info/
-build/
-dist/
+- [ ] **Step 1: Verify `.gitignore` already exists with Python + worktrees + cache + VCR-cassettes-allowed entries**
 
-# Editor
-.vscode/
-.idea/
-*.swp
-
-# OS
-.DS_Store
-
-# Local data (never committed)
-.cache/
-*.local
-
-# But DO commit VCR cassettes for test reproducibility
-!tests/cassettes/
-```
+Run: `cat .gitignore | grep -E "__pycache__|\.worktrees|\.cache|tests/cassettes"`
+Expected: 4 matching lines.
 
 - [ ] **Step 2: Create `.github/workflows/ci.yml`**
 
@@ -353,7 +326,7 @@ Expected: passes (no Python files yet, so no findings).
 - [ ] **Step 4: Commit**
 
 ```bash
-git add .gitignore .github
+git add .github
 git commit -m "ci: add ruff + mypy + pytest GitHub Actions workflow"
 ```
 
