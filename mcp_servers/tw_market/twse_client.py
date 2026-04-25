@@ -64,3 +64,13 @@ class TwseClient:
             if row.get("公司代號") == bare:
                 return row
         raise NotFoundError(resource="ticker", identifier=ticker)
+
+    async def fetch_monthly_revenue(self, ticker: str, n: int = 24) -> list[dict[str, Any]]:
+        """TWSE 月營收 (opendata/t187ap05_L). Returns most recent up to n months."""
+        bare = self._normalize_ticker(ticker)
+        rows = await self._get("opendata/t187ap05_L")
+        filtered = [r for r in rows if r.get("公司代號") == bare]
+        if not filtered:
+            raise NotFoundError(resource="monthly_revenue", identifier=ticker)
+        # TWSE returns newest month first; trim
+        return filtered[:n]
