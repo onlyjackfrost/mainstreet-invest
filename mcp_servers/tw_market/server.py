@@ -1,0 +1,62 @@
+"""TW market MCP server entrypoint.
+
+Run as: ``uv run mainstreet-tw`` or ``python -m mcp_servers.tw_market.server``.
+"""
+
+from __future__ import annotations
+
+import asyncio
+from typing import Any
+
+from mcp.server import Server
+from mcp.server.stdio import stdio_server
+from mcp.types import TextContent, Tool
+
+from . import tools as tw_tools
+
+_SERVER: Server[Any] = Server("mainstreet-tw")
+
+
+@_SERVER.list_tools()  # type: ignore[no-untyped-call,untyped-decorator]
+async def list_tools() -> list[Tool]:
+    return [
+        Tool(
+            name="get_company_profile",
+            description="Fetch company profile for a TW listed company (TWSE).",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "ticker": {
+                        "type": "string",
+                        "description": "TW ticker, e.g. '2330' or '2330.TW'",
+                    },
+                },
+                "required": ["ticker"],
+            },
+        ),
+    ]
+
+
+@_SERVER.call_tool()  # type: ignore[untyped-decorator]
+async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
+    if name == "get_company_profile":
+        result = await tw_tools.get_company_profile(ticker=arguments["ticker"])
+        return [TextContent(type="text", text=result.model_dump_json(indent=2))]
+    raise ValueError(f"unknown tool: {name}")
+
+
+async def _run() -> None:
+    async with stdio_server() as (read_stream, write_stream):
+        await _SERVER.run(
+            read_stream,
+            write_stream,
+            _SERVER.create_initialization_options(),
+        )
+
+
+def main() -> None:
+    asyncio.run(_run())
+
+
+if __name__ == "__main__":
+    main()
