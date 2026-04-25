@@ -9,7 +9,7 @@ authors = [{ name = "Mainstreet Invest contributors" }]
 dependencies = [
     "mcp>=1.0.0",
     "httpx>=0.27",
-    "hishel>=0.0.30",
+    "hishel>=1.0.0",
     "pydantic>=2.7",
     "yfinance>=0.2.40",
     "beautifulsoup4>=4.12",
@@ -53,4 +53,4 @@ plugins = ["pydantic.mypy"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
-addopts = "-ra --cov=mcp_servers --cov-report=term-missing"
+addopts = "-ra --cov=mcp_servers --cov-report=term-missing --strict-markers"
