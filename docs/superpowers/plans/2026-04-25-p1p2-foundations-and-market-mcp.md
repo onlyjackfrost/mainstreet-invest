@@ -1270,6 +1270,12 @@ git commit -m "feat(tw_market): add MCP server skeleton + get_company_profile to
 
 ## Task 10: tw_market `get_monthly_revenue`
 
+> **2026-04-26 caveat (post-impl):** TWSE OpenAPI's `opendata/t187ap05_L`
+> dataset returns only the **most recent month per company**, not a series.
+> The `n` parameter is therefore forward-compatible (caps the slice) but does
+> not actually return N months of history. A FinMind-backed v1.5 layer is
+> planned to fix this.
+
 **Files:**
 - Modify: `mcp_servers/tw_market/twse_client.py` — add `fetch_monthly_revenue`
 - Modify: `mcp_servers/tw_market/schemas.py` — add `MonthlyRevenuePoint`, `MonthlyRevenue`
@@ -1413,6 +1419,14 @@ git commit -m "feat(tw_market): add get_monthly_revenue tool"
 ---
 
 ## Task 11: tw_market `get_financial_statements`
+
+> **2026-04-26 caveat (post-impl):** TWSE OpenAPI's `opendata/t187ap06_L_ci`
+> (income) and `opendata/t187ap07_L_ci` (balance) datasets return only the
+> **most recent quarter per company**, not a series. The `n` parameter is
+> forward-compat. **No cashflow dataset exists** in TWSE OpenAPI (verified by
+> enumerating all 143 swagger paths) — `get_financial_statements("cashflow")`
+> raises a clear `DataSourceError`. FinMind v1.5 will provide full historical
+> series including cashflow.
 
 **Files:**
 - Modify: `mcp_servers/tw_market/twse_client.py` — add `fetch_financial_statements`
@@ -1576,6 +1590,13 @@ git commit -m "feat(tw_market): add get_financial_statements tool"
 ---
 
 ## Task 12: tw_market `get_dividend_history`
+
+> **2026-04-26 caveat (post-impl):** TWSE OpenAPI's `opendata/t187ap45_L`
+> dataset returns only the **most recent dividend resolution per company**,
+> not a series. The `years` parameter is forward-compat. The ex-date is
+> approximated from the board-resolution date since TWSE OpenAPI does not
+> publish payment / ex dates separately. FinMind v1.5 will provide full
+> dividend history.
 
 **Files:**
 - Modify: `mcp_servers/tw_market/twse_client.py` — add `fetch_dividend_history`
@@ -1871,6 +1892,13 @@ git commit -m "feat(tw_market): add get_price_history via yfinance"
 
 ## Task 14: tw_market `get_etf_holdings`
 
+> **2026-04-26 caveat (post-impl):** TWSE OpenAPI does **not** expose ETF
+> constituents at all (only fund metadata in `opendata/t187ap47_L` and ETF
+> dollar-cost-average ranks in `ETFReport/ETFRank`). We fall back to
+> yfinance's `funds_data.top_holdings`, which Yahoo limits to ~10 positions
+> (0050 has ~50 in reality). For full transparency, scrape the issuer's
+> published holdings file (e.g. yuantaetfs.com) — out of scope for v0.1.0.
+
 **Files:**
 - Modify: `mcp_servers/tw_market/twse_client.py` — `fetch_etf_holdings`
 - Modify: `mcp_servers/tw_market/schemas.py` — `EtfHolding`, `EtfHoldings`
@@ -1992,6 +2020,19 @@ git commit -m "feat(tw_market): add get_etf_holdings tool"
 ---
 
 ## Task 15: tw_market `get_material_announcements` (MOPS)
+
+> **2026-04-26 caveat (post-impl):** The plan assumed legacy MOPS form-post
+> endpoints at `/mops/web/ajax_*`; those are firewalled. The actual
+> implementation uses MOPS's modern Vue SPA + JSON API:
+> - Base: `POST https://mops.twse.com.tw/mops/api/<endpoint>`
+> - Content-Type: `application/json`
+> - For `s=="base"` actions (e.g. `t05st01` for material announcements):
+>   raw params as JSON object.
+> - Response: `{"code":200, "result":{...}}`; non-200 typically means no data.
+> - ROC year conversion: `roc_year = ad_year - 1911`.
+>
+> Verified working against live MOPS as of 2026-04 (returned 126 real items
+> for 2330 in a 180-day window).
 
 **Files:**
 - Create: `mcp_servers/tw_market/mops_client.py`
@@ -2205,6 +2246,13 @@ git commit -m "feat(tw_market): add get_material_announcements via MOPS"
 ---
 
 ## Task 16: tw_market `get_earnings_call_materials` (MOPS 法說會)
+
+> **2026-04-26 caveat (post-impl):** Like Task 15, this uses MOPS's modern
+> JSON API. The `t100sb02_1` action is invoked via the `redirectToOld`
+> envelope (`{"apiName": "...", "parameters": {...}}`). The response carries
+> an encrypted `redirectUrl` to legacy `mopsov.twse.com.tw`; PDFs are GETtable
+> at `/server-java/FileDownLoad?...`. Verified against live MOPS as of 2026-04
+> (returned 16 real items for 2330/2025).
 
 **Files:**
 - Modify: `mcp_servers/tw_market/mops_client.py` — `fetch_earnings_call_materials`
