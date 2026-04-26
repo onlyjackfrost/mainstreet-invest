@@ -84,3 +84,19 @@ class UsEtfHoldings(BaseModel):
 
     ticker: str
     holdings: list[UsEtfHolding]
+
+
+class InsiderTrade(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    accession_number: str
+    filed_date: str
+    primary_doc_url: str
+    insider_summary: str | None  # not always parseable from index
+
+
+class InsiderTrades(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ticker: str
+    trades: list[InsiderTrade]

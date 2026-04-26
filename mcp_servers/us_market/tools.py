@@ -7,6 +7,8 @@ from mcp_servers.shared.errors import DataSourceError
 
 from .edgar_client import EdgarClient
 from .schemas import (
+    InsiderTrade,
+    InsiderTrades,
     SecFiling,
     SecFilings,
     UsCompanyProfile,
@@ -88,3 +90,23 @@ async def get_etf_holdings(ticker: str) -> UsEtfHoldings:
     rows = await _yf_etf(ticker)
     holdings = [UsEtfHolding(**r) for r in rows]
     return UsEtfHoldings(ticker=ticker.upper(), holdings=holdings)
+
+
+async def get_insider_trades(ticker: str, n: int = 10) -> InsiderTrades:
+    """Fetch most recent insider Form 4 filings for a US company.
+
+    Returns filing metadata + URLs. Parsing the XML to extract buy/sell amounts
+    is left to v2.
+    """
+    async with EdgarClient() as client:
+        rows = await client.fetch_recent_filings(ticker, form_type="4", n=n)
+    trades = [
+        InsiderTrade(
+            accession_number=r["accession_number"],
+            filed_date=r["filed_date"],
+            primary_doc_url=r["primary_doc_url"],
+            insider_summary=None,
+        )
+        for r in rows
+    ]
+    return InsiderTrades(ticker=ticker.upper(), trades=trades)
