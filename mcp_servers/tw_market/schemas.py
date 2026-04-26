@@ -102,3 +102,20 @@ class EtfHoldings(BaseModel):
     ticker: str
     as_of: str | None
     holdings: list[EtfHolding]
+
+
+class Announcement(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    date: str  # YYYY-MM-DD
+    time: str | None
+    subject: str
+    url: str | None
+
+
+class Announcements(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ticker: str
+    since: str
+    items: list[Announcement]
