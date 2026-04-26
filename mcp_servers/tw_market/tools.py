@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from .schemas import (
     CompanyProfile,
+    DividendEvent,
+    DividendHistory,
     FinancialPeriodData,
     FinancialStatements,
     MonthlyRevenue,
@@ -11,6 +13,17 @@ from .schemas import (
     StatementType,
 )
 from .twse_client import TwseClient
+
+_CASH_DIVIDEND_FIELDS: tuple[str, ...] = (
+    "股東配發-盈餘分配之現金股利(元/股)",
+    "股東配發-法定盈餘公積發放之現金(元/股)",
+    "股東配發-資本公積發放之現金(元/股)",
+)
+_STOCK_DIVIDEND_FIELDS: tuple[str, ...] = (
+    "股東配發-盈餘轉增資配股(元/股)",
+    "股東配發-法定盈餘公積轉增資配股(元/股)",
+    "股東配發-資本公積轉增資配股(元/股)",
+)
 
 _FIN_META_KEYS: frozenset[str] = frozenset(
     {"出表日期", "公司代號", "公司名稱", "年度", "季別"}
@@ -137,3 +150,70 @@ def _pct(raw: object) -> float | None:
         return float(str(raw).replace(",", ""))
     except (ValueError, TypeError):
         return None
+
+
+async def get_dividend_history(ticker: str, years: int = 10) -> DividendHistory:
+    """Fetch up to N years of dividend history (cash + stock) for a TW company.
+
+    Note: TWSE ``opendata/t187ap45_L`` only exposes the latest dividend
+    resolution per company, so ``events`` typically contains a single entry.
+    ``years`` caps the slice for forward-compatibility.
+
+    The TWSE dataset splits cash/stock dividends across three sub-fields each
+    (earnings, legal-reserve, capital-surplus); we sum them into a single
+    per-share value. ``ex_dividend_date`` falls back to the board-resolution
+    distribution date because TWSE does not expose a true ex-date in this feed.
+    """
+    async with TwseClient() as client:
+        rows = await client.fetch_dividend_history(ticker, years=years)
+    events = [_to_dividend_event(r) for r in rows]
+    canonical = ticker if "." in ticker else f"{ticker}.TW"
+    return DividendHistory(ticker=canonical.upper(), events=events)
+
+
+def _to_dividend_event(row: dict[str, object]) -> DividendEvent:
+    # ``股利年度`` is ROC民國 (e.g. "114" → 2025)
+    roc_year_raw = row.get("股利年度") or row.get("股利所屬年度") or row.get("年度")
+    roc_year = int(str(roc_year_raw)) if roc_year_raw not in (None, "") else 0
+    year = roc_year + 1911 if roc_year else 0
+    cash = _sum_per_share(row, _CASH_DIVIDEND_FIELDS)
+    stock = _sum_per_share(row, _STOCK_DIVIDEND_FIELDS)
+    # TWSE feed has no true ex-dividend date; use board-resolution distribution
+    # date if present (ROC民國 yyyymmdd, e.g. "1150210" → 2026-02-10).
+    ex_date = _roc_date_to_iso(row.get("董事會（擬議）股利分派日"))  # noqa: RUF001
+    return DividendEvent(
+        year=year,
+        cash_dividend_per_share=cash,
+        stock_dividend_per_share=stock,
+        ex_dividend_date=ex_date,
+    )
+
+
+def _sum_per_share(row: dict[str, object], fields: tuple[str, ...]) -> float | None:
+    parts = [_float_or_none(row.get(f)) for f in fields]
+    present = [p for p in parts if p is not None]
+    if not present:
+        return None
+    return sum(present)
+
+
+def _float_or_none(raw: object) -> float | None:
+    if raw in (None, "", "-"):
+        return None
+    try:
+        return float(str(raw).replace(",", ""))
+    except (ValueError, TypeError):
+        return None
+
+
+def _roc_date_to_iso(raw: object) -> str | None:
+    if raw in (None, "", "-"):
+        return None
+    s = str(raw).strip()
+    # ROC民國 yyyymmdd: 7 digits where first 3 are ROC year
+    if len(s) != 7 or not s.isdigit():
+        return None
+    roc_year = int(s[:3])
+    month = int(s[3:5])
+    day = int(s[5:7])
+    return f"{roc_year + 1911:04d}-{month:02d}-{day:02d}"

@@ -51,3 +51,19 @@ class FinancialStatements(BaseModel):
     ticker: str
     statement_type: StatementType
     periods: list[FinancialPeriodData]
+
+
+class DividendEvent(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    year: int
+    cash_dividend_per_share: float | None
+    stock_dividend_per_share: float | None
+    ex_dividend_date: str | None
+
+
+class DividendHistory(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ticker: str
+    events: list[DividendEvent]
