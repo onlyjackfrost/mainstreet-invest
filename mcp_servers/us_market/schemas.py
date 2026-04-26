@@ -1,6 +1,8 @@
 """Pydantic types for us_market tools."""
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -14,3 +16,18 @@ class UsCompanyProfile(BaseModel):
     industry: str | None
     website: str | None
     summary: str | None
+
+
+class UsFinancialPeriod(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    period_end: str  # YYYY-MM-DD
+    line_items: dict[str, float | None]
+
+
+class UsFinancials(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ticker: str
+    period: Literal["annual", "quarterly"]
+    periods: list[UsFinancialPeriod]
