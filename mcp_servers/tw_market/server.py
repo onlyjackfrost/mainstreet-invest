@@ -46,6 +46,22 @@ async def list_tools() -> list[Tool]:
                 "required": ["ticker"],
             },
         ),
+        Tool(
+            name="get_financial_statements",
+            description="Fetch quarterly income/balance/cashflow statements for a TW company.",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "ticker": {"type": "string"},
+                    "statement_type": {
+                        "type": "string",
+                        "enum": ["income", "balance", "cashflow"],
+                    },
+                    "n": {"type": "integer", "default": 8, "minimum": 1, "maximum": 20},
+                },
+                "required": ["ticker", "statement_type"],
+            },
+        ),
     ]
 
 
@@ -59,6 +75,13 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             ticker=arguments["ticker"], n=arguments.get("n", 24)
         )
         return [TextContent(type="text", text=rev.model_dump_json(indent=2))]
+    if name == "get_financial_statements":
+        stmt = await tw_tools.get_financial_statements(
+            ticker=arguments["ticker"],
+            statement_type=arguments["statement_type"],
+            n=arguments.get("n", 8),
+        )
+        return [TextContent(type="text", text=stmt.model_dump_json(indent=2))]
     raise ValueError(f"unknown tool: {name}")
 
 

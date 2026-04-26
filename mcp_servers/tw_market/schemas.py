@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict
+
+StatementType = Literal["income", "balance", "cashflow"]
 
 
 class CompanyProfile(BaseModel):
@@ -31,3 +35,19 @@ class MonthlyRevenue(BaseModel):
 
     ticker: str
     points: list[MonthlyRevenuePoint]
+
+
+class FinancialPeriodData(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    year: int
+    quarter: int
+    line_items: dict[str, int]  # zh-TW key -> TWD
+
+
+class FinancialStatements(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ticker: str
+    statement_type: StatementType
+    periods: list[FinancialPeriodData]
