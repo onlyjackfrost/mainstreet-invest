@@ -69,3 +69,18 @@ class UsPriceHistory(BaseModel):
     ticker: str
     period: str
     bars: list[UsPriceBar]
+
+
+class UsEtfHolding(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    holding_ticker: str
+    name: str | None
+    weight_pct: float
+
+
+class UsEtfHoldings(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ticker: str
+    holdings: list[UsEtfHolding]
