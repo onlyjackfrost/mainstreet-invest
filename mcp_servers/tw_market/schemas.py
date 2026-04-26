@@ -67,3 +67,22 @@ class DividendHistory(BaseModel):
 
     ticker: str
     events: list[DividendEvent]
+
+
+class PriceBar(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    date: str  # YYYY-MM-DD
+    open: float
+    high: float
+    low: float
+    close: float
+    volume: int
+
+
+class PriceHistory(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ticker: str
+    period: str
+    bars: list[PriceBar]

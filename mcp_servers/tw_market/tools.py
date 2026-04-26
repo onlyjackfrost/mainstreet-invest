@@ -10,9 +10,12 @@ from .schemas import (
     FinancialStatements,
     MonthlyRevenue,
     MonthlyRevenuePoint,
+    PriceBar,
+    PriceHistory,
     StatementType,
 )
 from .twse_client import TwseClient
+from .yfinance_client import fetch_price_history as _yf_history
 
 _CASH_DIVIDEND_FIELDS: tuple[str, ...] = (
     "股東配發-盈餘分配之現金股利(元/股)",
@@ -217,3 +220,19 @@ def _roc_date_to_iso(raw: object) -> str | None:
     month = int(s[3:5])
     day = int(s[5:7])
     return f"{roc_year + 1911:04d}-{month:02d}-{day:02d}"
+
+
+async def get_price_history(ticker: str, period: str = "3mo") -> PriceHistory:
+    """Fetch OHLCV daily bars for a TW ticker via yfinance (Yahoo Finance).
+
+    Args:
+        ticker: TW ticker, optionally with ``.TW``/``.TWO`` suffix
+            (e.g. ``"2330"`` or ``"2330.TW"``). Bare 4-digit tickers are
+            normalised to ``.TW`` for the Yahoo lookup.
+        period: yfinance period string (``"1mo"``, ``"3mo"``, ``"6mo"``,
+            ``"1y"``, ``"2y"``, ``"5y"``, ``"10y"``, ``"ytd"``, ``"max"``).
+    """
+    yahoo_symbol = ticker if "." in ticker else f"{ticker}.TW"
+    bars_raw = await _yf_history(yahoo_symbol, period=period)
+    bars = [PriceBar(**b) for b in bars_raw]
+    return PriceHistory(ticker=yahoo_symbol.upper(), period=period, bars=bars)
