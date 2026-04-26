@@ -54,6 +54,22 @@ async def list_tools() -> list[Tool]:
             },
         ),
         Tool(
+            name="get_price_history",
+            description="Fetch daily OHLCV bars for a US ticker via yfinance.",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "ticker": {"type": "string"},
+                    "period": {
+                        "type": "string",
+                        "default": "3mo",
+                        "enum": ["1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "max"],
+                    },
+                },
+                "required": ["ticker"],
+            },
+        ),
+        Tool(
             name="get_sec_filing",
             description=(
                 "Fetch most recent SEC filings (10-K/10-Q/8-K/DEF 14A) for a US company."
@@ -87,6 +103,11 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             period=arguments.get("period", "annual"),
         )
         return [TextContent(type="text", text=fin.model_dump_json(indent=2))]
+    if name == "get_price_history":
+        hist = await us_tools.get_price_history(
+            ticker=arguments["ticker"], period=arguments.get("period", "3mo")
+        )
+        return [TextContent(type="text", text=hist.model_dump_json(indent=2))]
     if name == "get_sec_filing":
         filings = await us_tools.get_sec_filing(
             ticker=arguments["ticker"],

@@ -50,3 +50,22 @@ class SecFilings(BaseModel):
     ticker: str
     form_type: str
     filings: list[SecFiling]
+
+
+class UsPriceBar(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    date: str
+    open: float
+    high: float
+    low: float
+    close: float
+    volume: int
+
+
+class UsPriceHistory(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ticker: str
+    period: str
+    bars: list[UsPriceBar]

@@ -12,8 +12,11 @@ from .schemas import (
     UsCompanyProfile,
     UsFinancialPeriod,
     UsFinancials,
+    UsPriceBar,
+    UsPriceHistory,
 )
 from .yfinance_client import fetch_financials_block
+from .yfinance_client import fetch_price_history as _yf_history
 
 
 async def get_company_profile(ticker: str) -> UsCompanyProfile:
@@ -64,3 +67,10 @@ async def get_sec_filing(ticker: str, form_type: str, n: int = 4) -> SecFilings:
         for r in rows
     ]
     return SecFilings(ticker=ticker.upper(), form_type=form_type, filings=filings)
+
+
+async def get_price_history(ticker: str, period: str = "3mo") -> UsPriceHistory:
+    """Fetch daily OHLCV bars for a US ticker via yfinance."""
+    bars_raw = await _yf_history(ticker, period=period)
+    bars = [UsPriceBar(**b) for b in bars_raw]
+    return UsPriceHistory(ticker=ticker.upper(), period=period, bars=bars)
