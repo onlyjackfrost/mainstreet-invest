@@ -62,6 +62,23 @@ async def list_tools() -> list[Tool]:
                 "required": ["ticker", "statement_type"],
             },
         ),
+        Tool(
+            name="get_dividend_history",
+            description="Fetch up to N years of cash + stock dividend history for a TW company.",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "ticker": {"type": "string"},
+                    "years": {
+                        "type": "integer",
+                        "default": 10,
+                        "minimum": 1,
+                        "maximum": 30,
+                    },
+                },
+                "required": ["ticker"],
+            },
+        ),
     ]
 
 
@@ -82,6 +99,11 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             n=arguments.get("n", 8),
         )
         return [TextContent(type="text", text=stmt.model_dump_json(indent=2))]
+    if name == "get_dividend_history":
+        div = await tw_tools.get_dividend_history(
+            ticker=arguments["ticker"], years=arguments.get("years", 10)
+        )
+        return [TextContent(type="text", text=div.model_dump_json(indent=2))]
     raise ValueError(f"unknown tool: {name}")
 
 

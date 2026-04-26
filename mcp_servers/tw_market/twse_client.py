@@ -101,3 +101,20 @@ class TwseClient:
             raise NotFoundError(resource="monthly_revenue", identifier=ticker)
         # TWSE returns newest month first; trim
         return filtered[:n]
+
+    async def fetch_dividend_history(
+        self, ticker: str, years: int = 10
+    ) -> list[dict[str, Any]]:
+        """TWSE 股利分派 (opendata/t187ap45_L).
+
+        Note: like the other ``opendata/*`` datasets, this endpoint exposes only
+        the most recent dividend resolution per company (typically a single
+        row), so ``years`` caps the slice for forward-compatibility rather than
+        actually returning N years of history.
+        """
+        bare = self._normalize_ticker(ticker)
+        rows = await self._get("opendata/t187ap45_L")
+        filtered = [r for r in rows if r.get("公司代號") == bare]
+        if not filtered:
+            raise NotFoundError(resource="dividend_history", identifier=ticker)
+        return filtered[:years]
