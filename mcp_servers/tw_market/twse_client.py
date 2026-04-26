@@ -102,6 +102,14 @@ class TwseClient:
         # TWSE returns newest month first; trim
         return filtered[:n]
 
+    async def fetch_screener_universe(
+        self,
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        """Fetch (companies, latest_monthly_revenues) for the screener."""
+        companies = await self._get("opendata/t187ap03_L")
+        revenues = await self._get("opendata/t187ap05_L")
+        return companies, revenues
+
     async def fetch_dividend_history(
         self, ticker: str, years: int = 10
     ) -> list[dict[str, Any]]:

@@ -140,6 +140,40 @@ async def list_tools() -> list[Tool]:
             },
         ),
         Tool(
+            name="screen_by_fundamentals",
+            description=(
+                "Screen TW listed companies by fundamental filters (latest "
+                "monthly revenue YoY %, industry substring) using cached TWSE "
+                "open data. Returns ranked hits sorted by YoY % descending."
+            ),
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "min_latest_monthly_yoy_pct": {
+                        "type": "number",
+                        "description": (
+                            "Keep only companies whose latest monthly revenue "
+                            "YoY % is >= this value."
+                        ),
+                    },
+                    "industry_contains": {
+                        "type": "string",
+                        "description": (
+                            "Case-insensitive substring match on the company "
+                            "industry field (產業別)."
+                        ),
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "default": 50,
+                        "minimum": 1,
+                        "maximum": 500,
+                    },
+                },
+                "required": [],
+            },
+        ),
+        Tool(
             name="get_price_history",
             description="Fetch OHLCV daily bars for a TW ticker via yfinance (Yahoo Finance).",
             inputSchema={
@@ -206,6 +240,13 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             ticker=arguments["ticker"], year=arguments["year"]
         )
         return [TextContent(type="text", text=ecm.model_dump_json(indent=2))]
+    if name == "screen_by_fundamentals":
+        screen = await tw_tools.screen_by_fundamentals(
+            min_latest_monthly_yoy_pct=arguments.get("min_latest_monthly_yoy_pct"),
+            industry_contains=arguments.get("industry_contains"),
+            limit=arguments.get("limit", 50),
+        )
+        return [TextContent(type="text", text=screen.model_dump_json(indent=2))]
     if name == "get_price_history":
         hist = await tw_tools.get_price_history(
             ticker=arguments["ticker"], period=arguments.get("period", "3mo")
