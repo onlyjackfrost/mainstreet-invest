@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from .mops_client import MopsClient
 from .schemas import (
+    Announcement,
+    Announcements,
     CompanyProfile,
     DividendEvent,
     DividendHistory,
@@ -267,3 +270,34 @@ async def get_etf_holdings(ticker: str) -> EtfHoldings:
     ]
     holdings = sorted(holdings, key=lambda h: h.weight_pct, reverse=True)
     return EtfHoldings(ticker=yahoo_symbol.upper(), as_of=None, holdings=holdings)
+
+
+async def get_material_announcements(ticker: str, since: str) -> Announcements:
+    """Fetch MOPS material announcements (重大訊息) for a TW company since ``since``.
+
+    Sourced from ``mops.twse.com.tw/mops/api/t05st01`` (the JSON backend of the
+    "歷史重大訊息" SPA page). Items are sorted most-recent first and filtered
+    to ``date >= since``. Each item carries an ISO ``date``, optional ``time``,
+    ``subject`` (zh-TW), and a deep-link ``url`` into the MOPS detail page.
+
+    Args:
+        ticker: TW ticker, optionally with ``.TW``/``.TWO`` suffix
+            (e.g. ``"2330"`` or ``"2330.TW"``).
+        since: ISO date ``YYYY-MM-DD`` lower bound (inclusive).
+    """
+    async with MopsClient() as client:
+        rows = await client.fetch_material_announcements(
+            ticker, since_yyyy_mm_dd=since
+        )
+    items = [
+        Announcement(
+            date=r["date"],
+            time=r.get("time") or None,
+            subject=r["subject"],
+            url=r.get("url") or None,
+        )
+        for r in rows
+        if r.get("date") and r["date"] >= since
+    ]
+    canonical = ticker if "." in ticker else f"{ticker}.TW"
+    return Announcements(ticker=canonical.upper(), since=since, items=items)
