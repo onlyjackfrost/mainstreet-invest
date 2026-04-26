@@ -53,6 +53,26 @@ async def list_tools() -> list[Tool]:
                 "required": ["ticker"],
             },
         ),
+        Tool(
+            name="get_sec_filing",
+            description=(
+                "Fetch most recent SEC filings (10-K/10-Q/8-K/DEF 14A) for a US company."
+            ),
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "ticker": {"type": "string"},
+                    "form_type": {"type": "string"},
+                    "n": {
+                        "type": "integer",
+                        "default": 4,
+                        "minimum": 1,
+                        "maximum": 20,
+                    },
+                },
+                "required": ["ticker", "form_type"],
+            },
+        ),
     ]
 
 
@@ -67,6 +87,13 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             period=arguments.get("period", "annual"),
         )
         return [TextContent(type="text", text=fin.model_dump_json(indent=2))]
+    if name == "get_sec_filing":
+        filings = await us_tools.get_sec_filing(
+            ticker=arguments["ticker"],
+            form_type=arguments["form_type"],
+            n=arguments.get("n", 4),
+        )
+        return [TextContent(type="text", text=filings.model_dump_json(indent=2))]
     raise ValueError(f"unknown tool: {name}")
 
 

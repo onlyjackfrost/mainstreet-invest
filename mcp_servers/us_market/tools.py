@@ -6,7 +6,13 @@ from typing import Literal
 from mcp_servers.shared.errors import DataSourceError
 
 from .edgar_client import EdgarClient
-from .schemas import UsCompanyProfile, UsFinancialPeriod, UsFinancials
+from .schemas import (
+    SecFiling,
+    SecFilings,
+    UsCompanyProfile,
+    UsFinancialPeriod,
+    UsFinancials,
+)
 from .yfinance_client import fetch_financials_block
 
 
@@ -37,3 +43,24 @@ async def get_financials(
         for k, v in sorted(block.items(), reverse=True)
     ]
     return UsFinancials(ticker=ticker.upper(), period=period, periods=periods)
+
+
+async def get_sec_filing(ticker: str, form_type: str, n: int = 4) -> SecFilings:
+    """Fetch most recent SEC filings of a given form type for a US company.
+
+    Supported form types: 10-K / 10-Q / 8-K / DEF 14A.
+    """
+    async with EdgarClient() as client:
+        rows = await client.fetch_recent_filings(ticker, form_type=form_type, n=n)
+    filings = [
+        SecFiling(
+            accession_number=r["accession_number"],
+            form_type=r["form_type"],
+            filed_date=r["filed_date"],
+            period_of_report=r.get("period_of_report") or None,
+            primary_document=r["primary_document"],
+            primary_doc_url=r["primary_doc_url"],
+        )
+        for r in rows
+    ]
+    return SecFilings(ticker=ticker.upper(), form_type=form_type, filings=filings)

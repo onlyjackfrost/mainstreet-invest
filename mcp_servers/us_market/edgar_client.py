@@ -77,3 +77,37 @@ class EdgarClient:
         if not isinstance(result, dict):
             raise DataSourceError(source="EDGAR", message="unexpected payload (not a dict)")
         return result
+
+    async def fetch_recent_filings(
+        self, ticker: str, form_type: str, n: int = 4
+    ) -> list[dict[str, str]]:
+        sub = await self.fetch_submissions(ticker)
+        cik = f"{int(sub.get('cik', 0)):010d}"
+        recent = sub.get("filings", {}).get("recent", {})
+        forms: list[str] = recent.get("form", [])
+        accs: list[str] = recent.get("accessionNumber", [])
+        filed: list[str] = recent.get("filingDate", [])
+        periods: list[str] = recent.get("reportDate", [])
+        primaries: list[str] = recent.get("primaryDocument", [])
+        out: list[dict[str, str]] = []
+        for i, form in enumerate(forms):
+            if form != form_type:
+                continue
+            acc_no_dash = accs[i].replace("-", "")
+            primary = primaries[i] if i < len(primaries) else ""
+            primary_url = (
+                f"{EDGAR_WWW}/Archives/edgar/data/{int(cik)}/{acc_no_dash}/{primary}"
+            )
+            out.append(
+                {
+                    "accession_number": accs[i],
+                    "form_type": form,
+                    "filed_date": filed[i] if i < len(filed) else "",
+                    "period_of_report": periods[i] if i < len(periods) else "",
+                    "primary_document": primary,
+                    "primary_doc_url": primary_url,
+                }
+            )
+            if len(out) >= n:
+                break
+        return out
