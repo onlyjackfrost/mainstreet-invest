@@ -9,6 +9,8 @@ from .schemas import (
     CompanyProfile,
     DividendEvent,
     DividendHistory,
+    EarningsCallMaterial,
+    EarningsCallMaterials,
     EtfHolding,
     EtfHoldings,
     FinancialPeriodData,
@@ -301,3 +303,44 @@ async def get_material_announcements(ticker: str, since: str) -> Announcements:
     ]
     canonical = ticker if "." in ticker else f"{ticker}.TW"
     return Announcements(ticker=canonical.upper(), since=since, items=items)
+
+
+async def get_earnings_call_materials(
+    ticker: str, year: int
+) -> EarningsCallMaterials:
+    """Fetch MOPS earnings-call (法人說明會) materials for a TW company in a given year.
+
+    Sourced from MOPS' ``ajax_t100sb02_1`` legacy report ("法人說明會一覽表"),
+    proxied via the modern SPA's ``/mops/api/redirectToOld`` gateway. Each
+    material carries an ISO ``date``, the meeting summary as ``title``, an
+    optional ``pdf_url`` (Chinese presentation, GET-able legacy
+    ``FileDownLoad`` URL), and an inferred ``quarter`` (1..4 if mentioned in
+    the title text — many investor meetings are quarterly results events).
+
+    Args:
+        ticker: TW ticker, optionally with ``.TW``/``.TWO`` suffix
+            (e.g. ``"2330"`` or ``"2330.TW"``).
+        year: AD year (e.g. ``2025``); converted to ROC民國 internally.
+    """
+    async with MopsClient() as client:
+        rows = await client.fetch_earnings_call_materials(ticker, year=year)
+    materials: list[EarningsCallMaterial] = []
+    for r in rows:
+        date_v = r.get("date")
+        title_v = r.get("title")
+        if not isinstance(date_v, str) or not isinstance(title_v, str):
+            continue
+        pdf_v = r.get("pdf_url")
+        quarter_v = r.get("quarter")
+        materials.append(
+            EarningsCallMaterial(
+                date=date_v,
+                title=title_v,
+                pdf_url=pdf_v if isinstance(pdf_v, str) else None,
+                quarter=quarter_v if isinstance(quarter_v, int) else None,
+            )
+        )
+    canonical = ticker if "." in ticker else f"{ticker}.TW"
+    return EarningsCallMaterials(
+        ticker=canonical.upper(), year=year, materials=materials
+    )

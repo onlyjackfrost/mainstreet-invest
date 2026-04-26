@@ -118,6 +118,28 @@ async def list_tools() -> list[Tool]:
             },
         ),
         Tool(
+            name="get_earnings_call_materials",
+            description=(
+                "Fetch MOPS earnings-call (法人說明會) materials for a TW "
+                "company in a given AD year. Returns date, title, PDF URL "
+                "(if available), and inferred quarter for each meeting."
+            ),
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "ticker": {
+                        "type": "string",
+                        "description": "TW ticker, e.g. '2330' or '2330.TW'",
+                    },
+                    "year": {
+                        "type": "integer",
+                        "description": "AD year (e.g. 2025); converted to ROC民國 internally",
+                    },
+                },
+                "required": ["ticker", "year"],
+            },
+        ),
+        Tool(
             name="get_price_history",
             description="Fetch OHLCV daily bars for a TW ticker via yfinance (Yahoo Finance).",
             inputSchema={
@@ -179,6 +201,11 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             ticker=arguments["ticker"], since=arguments["since"]
         )
         return [TextContent(type="text", text=ann.model_dump_json(indent=2))]
+    if name == "get_earnings_call_materials":
+        ecm = await tw_tools.get_earnings_call_materials(
+            ticker=arguments["ticker"], year=arguments["year"]
+        )
+        return [TextContent(type="text", text=ecm.model_dump_json(indent=2))]
     if name == "get_price_history":
         hist = await tw_tools.get_price_history(
             ticker=arguments["ticker"], period=arguments.get("period", "3mo")

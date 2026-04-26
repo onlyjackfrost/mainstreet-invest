@@ -47,6 +47,7 @@ parameters (the SPA builds them client-side too).
 
 from __future__ import annotations
 
+import re
 from contextlib import AsyncExitStack
 from datetime import date, datetime
 from typing import Any
@@ -64,6 +65,24 @@ log = get_logger("tw_market")
 MOPS_API_BASE = "https://mops.twse.com.tw/mops/api"
 # Detail-page deep-link: the SPA renders these URLs from the per-row params.
 MOPS_DETAIL_BASE = "https://mops.twse.com.tw/mops/#/web/t05st01_detail"
+# Legacy MOPS server (mopsov) hosts the file-download endpoint and the redirect
+# targets returned by the modern ``redirectToOld`` API. PDFs are served via
+# this endpoint as GET-able resources.
+MOPS_LEGACY_BASE = "https://mopsov.twse.com.tw"
+MOPS_FILE_DOWNLOAD = f"{MOPS_LEGACY_BASE}/server-java/FileDownLoad"
+# Markets to probe when caller does not specify TYPEK. ``sii`` (上市/listed)
+# covers most large-caps; ``otc`` (上櫃/OTC) covers the rest. ``rotc`` and
+# ``pub`` are rarer and skipped by default.
+_DEFAULT_MARKETS: tuple[str, ...] = ("sii", "otc")
+# Match a ROC-style date like ``114/01/16`` (single-day) or
+# ``114/02/17 至 114/02/18`` (range — we keep the start date).
+_ROC_SLASH_DATE_RE = re.compile(r"(\d{2,3}/\d{1,2}/\d{1,2})")
+# Find PDF filenames embedded in the legacy onclick handler, e.g.
+# ``fileName.value="233020250116M001.pdf"``.
+_PDF_NAME_RE = re.compile(r'fileName\.value="([^"]+\.pdf)"', re.IGNORECASE)
+# Crude quarter inference from the "擇要訊息" (summary) column, e.g.
+# "公布本公司2024年第4季財務報告" -> 4.
+_QUARTER_RE = re.compile(r"第\s*([1-4])\s*季")
 
 
 class MopsClient:
@@ -204,6 +223,179 @@ class MopsClient:
         # iterate years ascending, so reverse for caller convenience.
         out.sort(key=lambda r: (r["date"], r["time"]), reverse=True)
         return out
+
+    async def _redirect_to_old(
+        self, api_name: str, parameters: dict[str, str | int]
+    ) -> str | None:
+        """Resolve a legacy MOPS report URL via the modern SPA's gateway.
+
+        The 2024 SPA proxies legacy reports (where the legacy backend cannot
+        be hit directly because of an IP/Referer firewall) through
+        ``POST /mops/api/redirectToOld`` with body
+        ``{"apiName": <name>, "parameters": <flat-dict>}``. The reply is
+        ``{"code": 200, "result": {"url": "https://mopsov.twse.com.tw/..."}}``
+        — that target URL is itself fetchable (no auth) and serves the
+        legacy HTML.
+
+        Returns ``None`` for ``code != 200`` (treated as "no data").
+        """
+        assert self._client is not None, "use MopsClient as async context manager"
+        await self._bucket.acquire()
+        url = f"{MOPS_API_BASE}/redirectToOld"
+        body = {"apiName": api_name, "parameters": parameters}
+        try:
+            r = await self._client.post(url, json=body)
+        except httpx.HTTPError as e:
+            raise DataSourceError(source="MOPS", message=f"network error: {e}") from e
+        if r.status_code == 429:
+            raise RateLimitError(source="MOPS")
+        if r.status_code != 200:
+            raise DataSourceError(source="MOPS", message=f"HTTP {r.status_code}")
+        try:
+            payload = r.json()
+        except ValueError as e:
+            raise DataSourceError(source="MOPS", message=f"non-JSON body: {e}") from e
+        if not isinstance(payload, dict) or payload.get("code") != 200:
+            return None
+        result = payload.get("result")
+        if not isinstance(result, dict):
+            return None
+        target = result.get("url")
+        return target if isinstance(target, str) else None
+
+    async def _fetch_legacy_html(self, url: str) -> str:
+        """Fetch a legacy MOPS report URL (HTML body) returned by ``redirectToOld``."""
+        assert self._client is not None, "use MopsClient as async context manager"
+        await self._bucket.acquire()
+        try:
+            r = await self._client.get(url)
+        except httpx.HTTPError as e:
+            raise DataSourceError(source="MOPS", message=f"network error: {e}") from e
+        if r.status_code == 429:
+            raise RateLimitError(source="MOPS")
+        if r.status_code != 200:
+            raise DataSourceError(source="MOPS", message=f"HTTP {r.status_code}")
+        return r.text
+
+    async def fetch_earnings_call_materials(
+        self, ticker: str, year: int
+    ) -> list[dict[str, str | int | None]]:
+        """法人說明會一覽表 — investor / earnings-call presentations.
+
+        Sourced from MOPS' ``ajax_t100sb02_1`` legacy report (proxied via
+        ``/mops/api/redirectToOld``). The report lists, for a given公告年度
+        (公司代號 optional, market TYPEK required), each scheduled investor
+        meeting with: 召開日期 (ROC date), 時間, 地點, 擇要訊息 (summary),
+        中文/英文簡報 PDF filenames, 公司網站, 影音連結, 其他事項.
+
+        We probe markets ``sii`` (上市) and ``otc`` (上櫃) and merge results;
+        callers can pass either ``"2330"`` or ``"2330.TW"``. For each row we
+        emit a flat dict with: ``date`` (ISO), ``title`` (the 擇要訊息
+        summary), ``pdf_url`` (GET-able legacy ``FileDownLoad`` URL for the
+        Chinese PDF, or ``None`` if absent), and ``quarter`` (1..4 inferred
+        from the title text, or ``None``).
+        """
+        bare = self._bare(ticker)
+        roc_year = year - 1911
+        if roc_year < 1:
+            return []
+        out: list[dict[str, str | int | None]] = []
+        for market in _DEFAULT_MARKETS:
+            params: dict[str, str | int] = {
+                "TYPEK": market,
+                "year": str(roc_year),
+                "month": "",
+                "co_id": bare,
+                "encodeURIComponent": 1,
+                "step": 1,
+                "firstin": 1,
+                "off": 1,
+            }
+            target = await self._redirect_to_old("ajax_t100sb02_1", params)
+            if target is None:
+                continue
+            html = await self._fetch_legacy_html(target)
+            rows = self._parse_t100sb02_1(html)
+            if rows:
+                out.extend(rows)
+                # If we found rows in one market, the company belongs to it -
+                # no need to probe the others (a 4-digit ticker is unique).
+                break
+        # Most-recent first.
+        out.sort(key=lambda r: str(r.get("date") or ""), reverse=True)
+        return out
+
+    @staticmethod
+    def _parse_t100sb02_1(html: str) -> list[dict[str, str | int | None]]:
+        """Parse rows from the legacy ``ajax_t100sb02_1`` HTML table.
+
+        We avoid pulling in a full HTML parser dependency for one report;
+        the table shape is stable and tightly delimited by
+        ``<tr class='even|odd' data-type='body'>...</tr>`` blocks, each
+        containing exactly the columns: 公司代號, 公司名稱, 召開日期,
+        時間, 地點, 擇要訊息, 中文檔案, 英文檔案, 網站, 影音, 其他, 歷年.
+        """
+        row_re = re.compile(
+            r"<tr\s+class='(?:even|odd)'\s+data-type='body'[^>]*>(.*?)</tr>",
+            re.DOTALL | re.IGNORECASE,
+        )
+        cell_re = re.compile(r"<td\b[^>]*>(.*?)</td>", re.DOTALL | re.IGNORECASE)
+        out: list[dict[str, str | int | None]] = []
+        for row_html in row_re.findall(html):
+            cells = cell_re.findall(row_html)
+            if len(cells) < 7:
+                continue
+            roc_date_cell = MopsClient._strip_tags(cells[2])
+            iso_date = MopsClient._roc_slash_to_iso_loose(roc_date_cell)
+            if iso_date is None:
+                continue
+            title = MopsClient._strip_tags(cells[5]).strip()
+            pdf_cell = cells[6]
+            pdf_match = _PDF_NAME_RE.search(pdf_cell)
+            pdf_url: str | None = None
+            if pdf_match:
+                fname = pdf_match.group(1)
+                pdf_url = (
+                    f"{MOPS_FILE_DOWNLOAD}?step=9"
+                    f"&filePath=/home/html/nas/STR/"
+                    f"&fileName={fname}"
+                    f"&functionName=t100sb02_1"
+                )
+            qmatch = _QUARTER_RE.search(title)
+            quarter: int | None = int(qmatch.group(1)) if qmatch else None
+            out.append(
+                {
+                    "date": iso_date,
+                    "title": title,
+                    "pdf_url": pdf_url,
+                    "quarter": quarter,
+                }
+            )
+        return out
+
+    @staticmethod
+    def _strip_tags(html_fragment: str) -> str:
+        """Cheap tag stripper for short HTML fragments inside a single ``<td>``.
+
+        Collapses runs of whitespace; preserves text content. Not suitable
+        for general HTML, but the legacy MOPS table cells are well-formed
+        and never contain malicious markup.
+        """
+        text = re.sub(r"<[^>]+>", " ", html_fragment)
+        text = text.replace("&nbsp;", " ").replace("&amp;", "&")
+        return re.sub(r"\s+", " ", text).strip()
+
+    @staticmethod
+    def _roc_slash_to_iso_loose(cell_text: str) -> str | None:
+        """Convert a ROC date cell to ISO, taking the first date if a range.
+
+        Example inputs: ``"114/01/16"`` or ``"114/02/17 至 114/02/18"``.
+        Returns ``None`` for anything we can't parse.
+        """
+        m = _ROC_SLASH_DATE_RE.search(cell_text)
+        if m is None:
+            return None
+        return MopsClient._roc_slash_to_iso(m.group(1))
 
     @staticmethod
     def _detail_url(action: object) -> str | None:
