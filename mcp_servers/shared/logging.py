@@ -1,4 +1,5 @@
 """Project-local structured logging. Writes to stderr by default."""
+
 from __future__ import annotations
 
 import logging

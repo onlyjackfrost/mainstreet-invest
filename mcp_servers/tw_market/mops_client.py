@@ -95,9 +95,7 @@ class MopsClient:
         self._bucket = TokenBucket(rate_per_second=2.0, capacity=2)
 
     async def __aenter__(self) -> MopsClient:
-        self._client = await self._stack.enter_async_context(
-            build_client(scope="tw_market_mops")
-        )
+        self._client = await self._stack.enter_async_context(build_client(scope="tw_market_mops"))
         return self
 
     async def __aexit__(self, *exc: Any) -> None:
@@ -224,9 +222,7 @@ class MopsClient:
         out.sort(key=lambda r: (r["date"], r["time"]), reverse=True)
         return out
 
-    async def _redirect_to_old(
-        self, api_name: str, parameters: dict[str, str | int]
-    ) -> str | None:
+    async def _redirect_to_old(self, api_name: str, parameters: dict[str, str | int]) -> str | None:
         """Resolve a legacy MOPS report URL via the modern SPA's gateway.
 
         The 2024 SPA proxies legacy reports (where the legacy backend cannot
@@ -411,9 +407,7 @@ class MopsClient:
         if not isinstance(params, dict):
             return None
         # Stringify safe scalars only - the SPA's parameters are flat strings.
-        flat: dict[str, str] = {
-            k: str(v) for k, v in params.items() if isinstance(v, str | int)
-        }
+        flat: dict[str, str] = {k: str(v) for k, v in params.items() if isinstance(v, str | int)}
         if not flat:
             return None
         return f"{MOPS_DETAIL_BASE}?{urlencode(flat)}"

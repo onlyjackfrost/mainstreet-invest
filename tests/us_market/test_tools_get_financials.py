@@ -24,9 +24,7 @@ if TYPE_CHECKING:
 
 def _fake_income_stmt(periods: int = 4, freq: str = "annual") -> pd.DataFrame:
     if freq == "annual":
-        cols = pd.to_datetime(
-            ["2024-09-30", "2023-09-30", "2022-09-30", "2021-09-30"][:periods]
-        )
+        cols = pd.to_datetime(["2024-09-30", "2023-09-30", "2022-09-30", "2021-09-30"][:periods])
     else:
         cols = pd.to_datetime(
             [
@@ -37,10 +35,7 @@ def _fake_income_stmt(periods: int = 4, freq: str = "annual") -> pd.DataFrame:
             ][:periods]
         )
     line_items = ["Total Revenue", "Cost Of Revenue", "Gross Profit", "Net Income"]
-    data = {
-        col: [100.0 + i * 10 + j for j in range(len(line_items))]
-        for i, col in enumerate(cols)
-    }
+    data = {col: [100.0 + i * 10 + j for j in range(len(line_items))] for i, col in enumerate(cols)}
     return pd.DataFrame(data, index=line_items)
 
 
@@ -64,9 +59,7 @@ def patch_yfinance(monkeypatch: MonkeyPatch) -> None:
     def _factory(symbol: str) -> _FakeTicker:
         return _FakeTicker(symbol, annual, quarterly)
 
-    monkeypatch.setattr(
-        "mcp_servers.us_market.yfinance_client.yf.Ticker", _factory
-    )
+    monkeypatch.setattr("mcp_servers.us_market.yfinance_client.yf.Ticker", _factory)
 
 
 @pytest.mark.asyncio
@@ -104,9 +97,7 @@ async def test_get_financials_empty_raises_not_found(
         income_stmt = empty
         quarterly_income_stmt = empty
 
-    monkeypatch.setattr(
-        "mcp_servers.us_market.yfinance_client.yf.Ticker", lambda _s: _Empty()
-    )
+    monkeypatch.setattr("mcp_servers.us_market.yfinance_client.yf.Ticker", lambda _s: _Empty())
 
     with pytest.raises(NotFoundError):
         await get_financials(ticker="ZZZZ", period="annual")

@@ -33,9 +33,7 @@ import httpx
 from hishel import AsyncSqliteStorage
 from hishel.httpx import AsyncCacheTransport
 
-PROJECT_USER_AGENT = (
-    "mainstreet-invest/0.1.0 (+https://github.com/your-org/mainstreet-invest)"
-)
+PROJECT_USER_AGENT = "mainstreet-invest/0.1.0 (+https://github.com/your-org/mainstreet-invest)"
 DEFAULT_TIMEOUT_S = 15.0
 DEFAULT_CACHE_TTL_S = 86_400.0  # 1 day
 DEFAULT_CACHE_DIR = Path.home() / ".mainstreet-invest" / ".cache" / "http"

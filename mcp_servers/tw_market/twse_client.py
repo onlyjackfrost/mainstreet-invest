@@ -110,9 +110,7 @@ class TwseClient:
         revenues = await self._get("opendata/t187ap05_L")
         return companies, revenues
 
-    async def fetch_dividend_history(
-        self, ticker: str, years: int = 10
-    ) -> list[dict[str, Any]]:
+    async def fetch_dividend_history(self, ticker: str, years: int = 10) -> list[dict[str, Any]]:
         """TWSE 股利分派 (opendata/t187ap45_L).
 
         Note: like the other ``opendata/*`` datasets, this endpoint exposes only

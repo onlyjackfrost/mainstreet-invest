@@ -1,4 +1,5 @@
 """Pydantic types for us_market tools."""
+
 from __future__ import annotations
 
 from typing import Literal

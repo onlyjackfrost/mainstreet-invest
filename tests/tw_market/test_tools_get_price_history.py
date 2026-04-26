@@ -53,9 +53,7 @@ def patch_yfinance(monkeypatch: MonkeyPatch) -> None:
     def _factory(symbol: str) -> _FakeTicker:
         return _FakeTicker(symbol, df)
 
-    monkeypatch.setattr(
-        "mcp_servers.tw_market.yfinance_client.yf.Ticker", _factory
-    )
+    monkeypatch.setattr("mcp_servers.tw_market.yfinance_client.yf.Ticker", _factory)
 
 
 @pytest.mark.asyncio
@@ -85,17 +83,13 @@ async def test_get_price_history_normalises_bare_ticker(
 async def test_get_price_history_empty_raises_not_found(
     monkeypatch: MonkeyPatch,
 ) -> None:
-    empty_df = pd.DataFrame(
-        columns=["Open", "High", "Low", "Close", "Volume"]
-    )
+    empty_df = pd.DataFrame(columns=["Open", "High", "Low", "Close", "Volume"])
 
     class _Empty:
         def history(self, period: str, auto_adjust: bool) -> pd.DataFrame:
             return empty_df
 
-    monkeypatch.setattr(
-        "mcp_servers.tw_market.yfinance_client.yf.Ticker", lambda _s: _Empty()
-    )
+    monkeypatch.setattr("mcp_servers.tw_market.yfinance_client.yf.Ticker", lambda _s: _Empty())
 
     with pytest.raises(NotFoundError):
         await get_price_history(ticker="ZZZZ.TW", period="3mo")
