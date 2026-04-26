@@ -1,6 +1,7 @@
 """SEC EDGAR client. Free; requires User-Agent."""
 from __future__ import annotations
 
+import os
 from contextlib import AsyncExitStack
 from typing import Any
 
@@ -14,10 +15,13 @@ from mcp_servers.shared.ratelimit import TokenBucket
 log = get_logger("us_market")
 EDGAR_BASE = "https://data.sec.gov"
 EDGAR_WWW = "https://www.sec.gov"
-# SEC requires identifying User-Agent with a contact (email-like). The default
+# SEC requires an identifying User-Agent with a reachable contact. The default
 # project UA does not include one and triggers 403 from the Akamai edge, so we
-# override it at the client layer for EDGAR-bound requests.
-EDGAR_USER_AGENT = "mainstreet-invest/0.1.0 contact@mainstreet-invest.local"
+# override it at the client layer for EDGAR-bound requests. Operators should
+# set ``EDGAR_CONTACT_EMAIL`` to a real address before deploying beyond local
+# development; the ``.local`` placeholder is for tests/dev only.
+_EDGAR_CONTACT = os.environ.get("EDGAR_CONTACT_EMAIL", "contact@mainstreet-invest.local")
+EDGAR_USER_AGENT = f"mainstreet-invest/0.1.0 {_EDGAR_CONTACT}"
 
 
 class EdgarClient:
