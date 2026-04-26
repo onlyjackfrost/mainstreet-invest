@@ -80,6 +80,23 @@ async def list_tools() -> list[Tool]:
             },
         ),
         Tool(
+            name="get_etf_holdings",
+            description=(
+                "Fetch top holdings of a TW-listed ETF (e.g. 0050, 006208). "
+                "Sourced from Yahoo Finance; returns top ~10 positions only."
+            ),
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "ticker": {
+                        "type": "string",
+                        "description": "TW ETF ticker, e.g. '0050' or '0050.TW'",
+                    },
+                },
+                "required": ["ticker"],
+            },
+        ),
+        Tool(
             name="get_price_history",
             description="Fetch OHLCV daily bars for a TW ticker via yfinance (Yahoo Finance).",
             inputSchema={
@@ -133,6 +150,9 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             ticker=arguments["ticker"], years=arguments.get("years", 10)
         )
         return [TextContent(type="text", text=div.model_dump_json(indent=2))]
+    if name == "get_etf_holdings":
+        eh = await tw_tools.get_etf_holdings(ticker=arguments["ticker"])
+        return [TextContent(type="text", text=eh.model_dump_json(indent=2))]
     if name == "get_price_history":
         hist = await tw_tools.get_price_history(
             ticker=arguments["ticker"], period=arguments.get("period", "3mo")

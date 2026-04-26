@@ -6,6 +6,8 @@ from .schemas import (
     CompanyProfile,
     DividendEvent,
     DividendHistory,
+    EtfHolding,
+    EtfHoldings,
     FinancialPeriodData,
     FinancialStatements,
     MonthlyRevenue,
@@ -15,6 +17,7 @@ from .schemas import (
     StatementType,
 )
 from .twse_client import TwseClient
+from .yfinance_client import fetch_etf_holdings as _yf_etf_holdings
 from .yfinance_client import fetch_price_history as _yf_history
 
 _CASH_DIVIDEND_FIELDS: tuple[str, ...] = (
@@ -236,3 +239,31 @@ async def get_price_history(ticker: str, period: str = "3mo") -> PriceHistory:
     bars_raw = await _yf_history(yahoo_symbol, period=period)
     bars = [PriceBar(**b) for b in bars_raw]
     return PriceHistory(ticker=yahoo_symbol.upper(), period=period, bars=bars)
+
+
+async def get_etf_holdings(ticker: str) -> EtfHoldings:
+    """Fetch the top holdings of a TW-listed ETF (e.g. ``0050``, ``006208``).
+
+    Note: TWSE OpenAPI does not expose ETF constituent holdings (only fund
+    metadata, in ``opendata/t187ap47_L``). We therefore source holdings from
+    Yahoo Finance via ``yfinance.Ticker.funds_data.top_holdings``. Yahoo only
+    surfaces the top ~10 positions per ETF, not the full constituent list -
+    callers needing exhaustive coverage should consult the issuer directly
+    (e.g. yuantaetfs.com for 0050).
+
+    Args:
+        ticker: TW ticker, optionally with ``.TW`` / ``.TWO`` suffix
+            (e.g. ``"0050"`` or ``"0050.TW"``).
+    """
+    yahoo_symbol = ticker if "." in ticker else f"{ticker}.TW"
+    rows = await _yf_etf_holdings(yahoo_symbol)
+    holdings = [
+        EtfHolding(
+            holding_ticker=str(r.get("holding_ticker", "")).strip(),
+            name=str(r.get("name", "")).strip(),
+            weight_pct=_float_or_none(r.get("weight_pct")) or 0.0,
+        )
+        for r in rows
+    ]
+    holdings = sorted(holdings, key=lambda h: h.weight_pct, reverse=True)
+    return EtfHoldings(ticker=yahoo_symbol.upper(), as_of=None, holdings=holdings)
