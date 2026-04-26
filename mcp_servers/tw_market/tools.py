@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from .mops_client import MopsClient
 from .schemas import (
     Announcement,
@@ -19,6 +21,8 @@ from .schemas import (
     MonthlyRevenuePoint,
     PriceBar,
     PriceHistory,
+    ScreenerHit,
+    ScreenerResult,
     StatementType,
 )
 from .twse_client import TwseClient
@@ -344,3 +348,73 @@ async def get_earnings_call_materials(
     return EarningsCallMaterials(
         ticker=canonical.upper(), year=year, materials=materials
     )
+
+
+async def screen_by_fundamentals(
+    min_latest_monthly_yoy_pct: float | None = None,
+    industry_contains: str | None = None,
+    limit: int = 50,
+) -> ScreenerResult:
+    """Screen TW listed companies by fundamental filters using cached TWSE data.
+
+    Args:
+        min_latest_monthly_yoy_pct: keep only companies whose latest monthly
+            revenue YoY >= this %.
+        industry_contains: substring match (case-insensitive) on the industry field.
+        limit: cap on number of hits returned.
+    """
+    async with TwseClient() as client:
+        companies, revenues = await client.fetch_screener_universe()
+    latest_rev: dict[str, dict[str, Any]] = {}
+    for r in revenues:
+        code = r.get("公司代號")
+        if not code:
+            continue
+        if code not in latest_rev:
+            latest_rev[code] = r
+    hits: list[ScreenerHit] = []
+    for c in companies:
+        code = c.get("公司代號")
+        if not code:
+            continue
+        rev = latest_rev.get(code)
+        # Use the same field-name fallbacks from get_monthly_revenue
+        yoy = (
+            _pct(
+                rev.get("營業收入-去年同月增減(%)") or rev.get("去年同月增減(%)")
+            )
+            if rev
+            else None
+        )
+        rev_field = (
+            (rev.get("營業收入-當月營收") or rev.get("當月營收")) if rev else None
+        )
+        revenue: int | None = None
+        if rev_field:
+            try:
+                revenue = int(float(str(rev_field).replace(",", "")))
+            except (ValueError, TypeError):
+                revenue = None
+        if min_latest_monthly_yoy_pct is not None and (
+            yoy is None or yoy < min_latest_monthly_yoy_pct
+        ):
+            continue
+        industry = c.get("產業別") or ""
+        if industry_contains and industry_contains.lower() not in industry.lower():
+            continue
+        hits.append(
+            ScreenerHit(
+                ticker=f"{code}.TW",
+                name=c.get("公司名稱", ""),
+                industry=industry or None,
+                latest_yoy_pct=yoy,
+                latest_revenue_twd=revenue,
+            )
+        )
+    hits.sort(key=lambda h: (h.latest_yoy_pct or -9999), reverse=True)
+    filters: dict[str, float | str | int] = {"limit": limit}
+    if min_latest_monthly_yoy_pct is not None:
+        filters["min_latest_monthly_yoy_pct"] = min_latest_monthly_yoy_pct
+    if industry_contains:
+        filters["industry_contains"] = industry_contains
+    return ScreenerResult(filters_applied=filters, hits=hits[:limit])

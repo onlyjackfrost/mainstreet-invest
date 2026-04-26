@@ -136,3 +136,20 @@ class EarningsCallMaterials(BaseModel):
     ticker: str
     year: int
     materials: list[EarningsCallMaterial]
+
+
+class ScreenerHit(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ticker: str
+    name: str
+    industry: str | None
+    latest_yoy_pct: float | None
+    latest_revenue_twd: int | None
+
+
+class ScreenerResult(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    filters_applied: dict[str, float | str | int]
+    hits: list[ScreenerHit]
