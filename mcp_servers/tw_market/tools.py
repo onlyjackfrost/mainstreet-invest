@@ -2,8 +2,19 @@
 
 from __future__ import annotations
 
-from .schemas import CompanyProfile, MonthlyRevenue, MonthlyRevenuePoint
+from .schemas import (
+    CompanyProfile,
+    FinancialPeriodData,
+    FinancialStatements,
+    MonthlyRevenue,
+    MonthlyRevenuePoint,
+    StatementType,
+)
 from .twse_client import TwseClient
+
+_FIN_META_KEYS: frozenset[str] = frozenset(
+    {"出表日期", "公司代號", "公司名稱", "年度", "季別"}
+)
 
 
 async def get_company_profile(ticker: str) -> CompanyProfile:
@@ -54,6 +65,69 @@ def _to_point(row: dict[str, object]) -> MonthlyRevenuePoint:
         yoy_pct=_pct(row.get("營業收入-去年同月增減(%)")),
         mom_pct=_pct(row.get("營業收入-上月比較增減(%)")),
     )
+
+
+async def get_financial_statements(
+    ticker: str, statement_type: StatementType, n: int = 8
+) -> FinancialStatements:
+    """Fetch quarterly financial statements (income / balance / cashflow) for a TW company.
+
+    Note: TWSE OpenAPI only exposes a single (latest) period per company per
+    dataset, so ``periods`` typically contains one entry. ``n`` caps the slice
+    for forward-compatibility. ``statement_type='cashflow'`` is not currently
+    supported (TWSE OpenAPI does not expose it).
+
+    Args:
+        ticker: TW ticker.
+        statement_type: ``'income'`` | ``'balance'`` | ``'cashflow'``.
+        n: most recent N periods to return.
+    """
+    async with TwseClient() as client:
+        rows = await client.fetch_financial_statements(ticker, statement_type, n=n)
+    periods = [_to_period(r) for r in rows]
+    canonical = ticker if "." in ticker else f"{ticker}.TW"
+    return FinancialStatements(
+        ticker=canonical.upper(), statement_type=statement_type, periods=periods
+    )
+
+
+def _to_period(row: dict[str, object]) -> FinancialPeriodData:
+    # ``年度`` is ROC民國 (e.g. "114" → 2025). ``季別`` is "1".."4".
+    roc_year = int(str(row["年度"]))
+    quarter_raw = row.get("季別")
+    quarter = int(str(quarter_raw)) if quarter_raw not in (None, "") else 4
+    line_items: dict[str, int] = {}
+    for k, v in row.items():
+        if k in _FIN_META_KEYS:
+            continue
+        # Skip per-share / ratio fields that are denominated in NTD-per-share
+        # (e.g. EPS, book value per share) -- line_items are whole-company
+        # TWD totals only.
+        if "每股" in k:
+            continue
+        parsed = _parse_amount(v)
+        if parsed is not None:
+            line_items[k] = parsed
+    return FinancialPeriodData(
+        year=roc_year + 1911, quarter=quarter, line_items=line_items
+    )
+
+
+def _parse_amount(raw: object) -> int | None:
+    """Parse a TWSE numeric string (decimal or comma-grouped) to int TWD.
+
+    Returns ``None`` for blanks, dashes, or non-numeric strings (e.g. ratios
+    that we don't want as line items). Decimals are truncated toward zero.
+    """
+    if raw in (None, "", "-"):
+        return None
+    s = str(raw).replace(",", "").strip()
+    if not s:
+        return None
+    try:
+        return int(float(s))
+    except (ValueError, TypeError):
+        return None
 
 
 def _pct(raw: object) -> float | None:

@@ -6,7 +6,7 @@ Endpoints reference: https://openapi.twse.com.tw/
 from __future__ import annotations
 
 from contextlib import AsyncExitStack
-from typing import Any
+from typing import Any, ClassVar
 
 import httpx
 
@@ -64,6 +64,33 @@ class TwseClient:
             if row.get("公司代號") == bare:
                 return row
         raise NotFoundError(resource="ticker", identifier=ticker)
+
+    # TWSE OpenAPI exposes income and balance sheet datasets but no
+    # cash-flow statement. Verified empirically (2026-04): only ``_ci``
+    # consolidated variants resolve; ``cashflow`` 302s. We surface a clear
+    # error rather than silently degrade.
+    _STATEMENT_DATASETS: ClassVar[dict[str, str]] = {
+        "income": "opendata/t187ap06_L_ci",
+        "balance": "opendata/t187ap07_L_ci",
+    }
+
+    async def fetch_financial_statements(
+        self, ticker: str, statement_type: str, n: int = 8
+    ) -> list[dict[str, Any]]:
+        if statement_type == "cashflow":
+            raise DataSourceError(
+                source="TWSE",
+                message="cashflow statements are not exposed by TWSE OpenAPI",
+            )
+        path = self._STATEMENT_DATASETS.get(statement_type)
+        if not path:
+            raise ValueError(f"unknown statement_type: {statement_type}")
+        bare = self._normalize_ticker(ticker)
+        rows = await self._get(path)
+        filtered = [r for r in rows if r.get("公司代號") == bare]
+        if not filtered:
+            raise NotFoundError(resource="financial_statement", identifier=ticker)
+        return filtered[:n]
 
     async def fetch_monthly_revenue(self, ticker: str, n: int = 24) -> list[dict[str, Any]]:
         """TWSE 月營收 (opendata/t187ap05_L). Returns most recent up to n months."""
