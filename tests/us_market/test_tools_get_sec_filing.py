@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from mcp_servers.shared.errors import NotFoundError
 from mcp_servers.us_market.schemas import SecFilings
 from mcp_servers.us_market.tools import get_sec_filing
 
@@ -17,3 +18,10 @@ async def test_get_recent_10ks_for_aapl() -> None:
     assert res.form_type == "10-K"
     assert len(res.filings) <= 2
     assert all(f.accession_number for f in res.filings)
+
+
+@pytest.mark.asyncio
+@pytest.mark.vcr
+async def test_get_sec_filing_unknown_ticker_raises() -> None:
+    with pytest.raises(NotFoundError):
+        await get_sec_filing(ticker="ZZZZQQQQ", form_type="10-K", n=1)
