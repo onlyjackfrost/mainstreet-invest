@@ -1,19 +1,20 @@
 """Pydantic v2 base schemas shared across all MCP servers."""
+
 from __future__ import annotations
 
 from decimal import Decimal
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
-class Market(str, Enum):
+class Market(StrEnum):
     TW = "TW"
     US = "US"
 
 
-class Currency(str, Enum):
+class Currency(StrEnum):
     TWD = "TWD"
     USD = "USD"
     EUR = "EUR"

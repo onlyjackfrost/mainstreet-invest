@@ -58,9 +58,7 @@ def patch_yfinance(monkeypatch: MonkeyPatch) -> None:
     def _factory(symbol: str) -> _FakeTicker:
         return _FakeTicker(symbol, df)
 
-    monkeypatch.setattr(
-        "mcp_servers.tw_market.yfinance_client.yf.Ticker", _factory
-    )
+    monkeypatch.setattr("mcp_servers.tw_market.yfinance_client.yf.Ticker", _factory)
 
 
 @pytest.mark.asyncio
@@ -95,9 +93,7 @@ async def test_get_etf_holdings_empty_raises_not_found(
     class _Empty:
         funds_data = _FakeFundsData(empty_df)
 
-    monkeypatch.setattr(
-        "mcp_servers.tw_market.yfinance_client.yf.Ticker", lambda _s: _Empty()
-    )
+    monkeypatch.setattr("mcp_servers.tw_market.yfinance_client.yf.Ticker", lambda _s: _Empty())
 
     with pytest.raises(NotFoundError):
         await get_etf_holdings(ticker="ZZZZ.TW")

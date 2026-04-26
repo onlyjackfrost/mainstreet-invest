@@ -1,6 +1,4 @@
-import json
 import logging
-import pytest
 
 from mcp_servers.shared.logging import get_logger
 
@@ -16,5 +14,5 @@ def test_logger_writes_structured_to_handler(caplog):
         log.info("fetched", extra={"ticker": "2330.TW", "ms": 120})
     record = caplog.records[-1]
     assert record.message == "fetched"
-    assert getattr(record, "ticker") == "2330.TW"
-    assert getattr(record, "ms") == 120
+    assert record.ticker == "2330.TW"
+    assert record.ms == 120

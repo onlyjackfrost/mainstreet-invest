@@ -1,4 +1,5 @@
 """MCP tool implementations for us_market."""
+
 from __future__ import annotations
 
 from typing import Literal

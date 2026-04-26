@@ -65,9 +65,7 @@ def patch_yfinance(monkeypatch: MonkeyPatch) -> None:
     def _factory(symbol: str) -> _FakeTicker:
         return _FakeTicker(symbol, df)
 
-    monkeypatch.setattr(
-        "mcp_servers.us_market.yfinance_client.yf.Ticker", _factory
-    )
+    monkeypatch.setattr("mcp_servers.us_market.yfinance_client.yf.Ticker", _factory)
 
 
 @pytest.mark.asyncio
@@ -104,9 +102,7 @@ async def test_get_earnings_press_release_uppercases_ticker(
 async def test_get_earnings_press_release_empty_raises_not_found(
     monkeypatch: MonkeyPatch,
 ) -> None:
-    empty_df = pd.DataFrame(
-        columns=["EPS Estimate", "Reported EPS", "Surprise(%)"]
-    )
+    empty_df = pd.DataFrame(columns=["EPS Estimate", "Reported EPS", "Surprise(%)"])
 
     class _Empty:
         def get_earnings_dates(self, limit: int = 8) -> pd.DataFrame:
@@ -115,9 +111,7 @@ async def test_get_earnings_press_release_empty_raises_not_found(
     def _factory(_symbol: str) -> Any:
         return _Empty()
 
-    monkeypatch.setattr(
-        "mcp_servers.us_market.yfinance_client.yf.Ticker", _factory
-    )
+    monkeypatch.setattr("mcp_servers.us_market.yfinance_client.yf.Ticker", _factory)
 
     with pytest.raises(NotFoundError):
         await get_earnings_press_release(ticker="ZZZZ")

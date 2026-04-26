@@ -1,14 +1,14 @@
-import pytest
-from datetime import date
 from decimal import Decimal
+
+import pytest
 from pydantic import ValidationError
 
 from mcp_servers.shared.schemas import (
-    Ticker,
-    Money,
     Currency,
     FinancialPeriod,
     Market,
+    Money,
+    Ticker,
 )
 
 

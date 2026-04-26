@@ -1,4 +1,5 @@
 """Error hierarchy for mainstreet-invest MCP servers."""
+
 from __future__ import annotations
 
 

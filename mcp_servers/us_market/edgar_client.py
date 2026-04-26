@@ -1,4 +1,5 @@
 """SEC EDGAR client. Free; requires User-Agent."""
+
 from __future__ import annotations
 
 import os
@@ -95,9 +96,7 @@ class EdgarClient:
                 continue
             acc_no_dash = accs[i].replace("-", "")
             primary = primaries[i] if i < len(primaries) else ""
-            primary_url = (
-                f"{EDGAR_WWW}/Archives/edgar/data/{int(cik)}/{acc_no_dash}/{primary}"
-            )
+            primary_url = f"{EDGAR_WWW}/Archives/edgar/data/{int(cik)}/{acc_no_dash}/{primary}"
             out.append(
                 {
                     "accession_number": accs[i],

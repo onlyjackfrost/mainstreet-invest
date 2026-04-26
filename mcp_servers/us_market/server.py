@@ -37,8 +37,7 @@ async def list_tools() -> list[Tool]:
         Tool(
             name="get_financials",
             description=(
-                "Fetch annual or quarterly income-statement financials for a US "
-                "company (yfinance)."
+                "Fetch annual or quarterly income-statement financials for a US company (yfinance)."
             ),
             inputSchema={
                 "type": "object",
@@ -81,8 +80,7 @@ async def list_tools() -> list[Tool]:
         Tool(
             name="get_insider_trades",
             description=(
-                "Fetch most recent insider Form 4 filings for a US company "
-                "(metadata + URLs)."
+                "Fetch most recent insider Form 4 filings for a US company (metadata + URLs)."
             ),
             inputSchema={
                 "type": "object",
@@ -101,8 +99,7 @@ async def list_tools() -> list[Tool]:
         Tool(
             name="get_earnings_press_release",
             description=(
-                "Fetch recent earnings dates and EPS surprise for a US company "
-                "(yfinance)."
+                "Fetch recent earnings dates and EPS surprise for a US company (yfinance)."
             ),
             inputSchema={
                 "type": "object",
@@ -112,9 +109,7 @@ async def list_tools() -> list[Tool]:
         ),
         Tool(
             name="get_sec_filing",
-            description=(
-                "Fetch most recent SEC filings (10-K/10-Q/8-K/DEF 14A) for a US company."
-            ),
+            description=("Fetch most recent SEC filings (10-K/10-Q/8-K/DEF 14A) for a US company."),
             inputSchema={
                 "type": "object",
                 "properties": {

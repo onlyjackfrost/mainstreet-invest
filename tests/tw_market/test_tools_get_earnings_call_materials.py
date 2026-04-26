@@ -24,9 +24,7 @@ async def test_get_earnings_call_materials_2330() -> None:
     if m.materials:
         first = m.materials[0]
         # ISO date format
-        assert (
-            len(first.date) == 10 and first.date[4] == "-" and first.date[7] == "-"
-        )
+        assert len(first.date) == 10 and first.date[4] == "-" and first.date[7] == "-"
         assert first.title
         # quarter, when present, is in 1..4
         if first.quarter is not None:

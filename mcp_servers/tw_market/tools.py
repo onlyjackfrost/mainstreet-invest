@@ -40,9 +40,7 @@ _STOCK_DIVIDEND_FIELDS: tuple[str, ...] = (
     "股東配發-資本公積轉增資配股(元/股)",
 )
 
-_FIN_META_KEYS: frozenset[str] = frozenset(
-    {"出表日期", "公司代號", "公司名稱", "年度", "季別"}
-)
+_FIN_META_KEYS: frozenset[str] = frozenset({"出表日期", "公司代號", "公司名稱", "年度", "季別"})
 
 
 async def get_company_profile(ticker: str) -> CompanyProfile:
@@ -136,9 +134,7 @@ def _to_period(row: dict[str, object]) -> FinancialPeriodData:
         parsed = _parse_amount(v)
         if parsed is not None:
             line_items[k] = parsed
-    return FinancialPeriodData(
-        year=roc_year + 1911, quarter=quarter, line_items=line_items
-    )
+    return FinancialPeriodData(year=roc_year + 1911, quarter=quarter, line_items=line_items)
 
 
 def _parse_amount(raw: object) -> int | None:
@@ -292,9 +288,7 @@ async def get_material_announcements(ticker: str, since: str) -> Announcements:
         since: ISO date ``YYYY-MM-DD`` lower bound (inclusive).
     """
     async with MopsClient() as client:
-        rows = await client.fetch_material_announcements(
-            ticker, since_yyyy_mm_dd=since
-        )
+        rows = await client.fetch_material_announcements(ticker, since_yyyy_mm_dd=since)
     items = [
         Announcement(
             date=r["date"],
@@ -309,9 +303,7 @@ async def get_material_announcements(ticker: str, since: str) -> Announcements:
     return Announcements(ticker=canonical.upper(), since=since, items=items)
 
 
-async def get_earnings_call_materials(
-    ticker: str, year: int
-) -> EarningsCallMaterials:
+async def get_earnings_call_materials(ticker: str, year: int) -> EarningsCallMaterials:
     """Fetch MOPS earnings-call (法人說明會) materials for a TW company in a given year.
 
     Sourced from MOPS' ``ajax_t100sb02_1`` legacy report ("法人說明會一覽表"),
@@ -345,9 +337,7 @@ async def get_earnings_call_materials(
             )
         )
     canonical = ticker if "." in ticker else f"{ticker}.TW"
-    return EarningsCallMaterials(
-        ticker=canonical.upper(), year=year, materials=materials
-    )
+    return EarningsCallMaterials(ticker=canonical.upper(), year=year, materials=materials)
 
 
 async def screen_by_fundamentals(
@@ -380,15 +370,9 @@ async def screen_by_fundamentals(
         rev = latest_rev.get(code)
         # Use the same field-name fallbacks from get_monthly_revenue
         yoy = (
-            _pct(
-                rev.get("營業收入-去年同月增減(%)") or rev.get("去年同月增減(%)")
-            )
-            if rev
-            else None
+            _pct(rev.get("營業收入-去年同月增減(%)") or rev.get("去年同月增減(%)")) if rev else None
         )
-        rev_field = (
-            (rev.get("營業收入-當月營收") or rev.get("當月營收")) if rev else None
-        )
+        rev_field = (rev.get("營業收入-當月營收") or rev.get("當月營收")) if rev else None
         revenue: int | None = None
         if rev_field:
             try:
@@ -411,7 +395,7 @@ async def screen_by_fundamentals(
                 latest_revenue_twd=revenue,
             )
         )
-    hits.sort(key=lambda h: (h.latest_yoy_pct or -9999), reverse=True)
+    hits.sort(key=lambda h: h.latest_yoy_pct or -9999, reverse=True)
     filters: dict[str, float | str | int] = {"limit": limit}
     if min_latest_monthly_yoy_pct is not None:
         filters["min_latest_monthly_yoy_pct"] = min_latest_monthly_yoy_pct
