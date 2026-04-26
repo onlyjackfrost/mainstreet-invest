@@ -119,3 +119,20 @@ class Announcements(BaseModel):
     ticker: str
     since: str
     items: list[Announcement]
+
+
+class EarningsCallMaterial(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    date: str  # YYYY-MM-DD
+    title: str
+    pdf_url: str | None
+    quarter: int | None
+
+
+class EarningsCallMaterials(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ticker: str
+    year: int
+    materials: list[EarningsCallMaterial]

@@ -1,0 +1,425 @@
+interactions:
+- request:
+    body: '{"apiName":"ajax_t100sb02_1","parameters":{"TYPEK":"sii","year":"114","month":"","co_id":"2330","encodeURIComponent":1,"step":1,"firstin":1,"off":1}}'
+    headers:
+      accept:
+      - application/json, text/html, */*
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '149'
+      content-type:
+      - application/json
+      host:
+      - mops.twse.com.tw
+    method: POST
+    uri: https://mops.twse.com.tw/mops/api/redirectToOld
+  response:
+    body:
+      string: "{\"code\":200,\"message\":\"\u67E5\u8A62\u6210\u529F\",\"result\":{\"url\":\"https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1?parameters=0eb65210d5bdc34ea16e295ccdbad109cc2655ddf77d8a80c989cdb2373cc44ce30df8ef37fc5c0b9a1804d356c81ec1d5e7494477c6374c560e985df8a85d463243f1621d671b6d6ece43ccaec65864d106253eb537a8aaf19f9913e9e43a6f4af62a48e2c0a8f36242abd67552e0e9aeb537f477d135aaa7cfe6b60d70cfc4\"},\"datetime\":\"115/04/26
+        15:50:05\"}"
+    headers:
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - 'default-src ''self''; script-src ''self'' ''unsafe-inline'' ''unsafe-eval''
+        https://www.googletagmanager.com https://www.google-analytics.com https://www.analytics.google.com;
+        style-src ''self'' ''unsafe-inline''; img-src ''self'' https: data:; font-src
+        ''self'' data:; object-src ''none''; connect-src ''self'' https://www.google-analytics.com
+        https://www.analytics.google.com https://google-analytics.com https://analytics.google.com
+        https://stats.g.doubleclick.net;'
+      Content-Type:
+      - application/json;charset=UTF-8
+      Date:
+      - Sun, 26 Apr 2026 07:50:05 GMT
+      Keep-Alive:
+      - timeout=60
+      Permissions-Policy:
+      - accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(),
+        microphone=(), payment=(), usb=()
+      Referrer-Policy:
+      - no-referrer
+      Server:
+      - mopsplus
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      - Access-Control-Request-Method
+      - Access-Control-Request-Headers
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-XSS-Protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: ''
+- request:
+    body: ''
+    headers:
+      accept:
+      - application/json, text/html, */*
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      host:
+      - mopsov.twse.com.tw
+    method: GET
+    uri: https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1?parameters=0eb65210d5bdc34ea16e295ccdbad109cc2655ddf77d8a80c989cdb2373cc44ce30df8ef37fc5c0b9a1804d356c81ec1d5e7494477c6374c560e985df8a85d463243f1621d671b6d6ece43ccaec65864d106253eb537a8aaf19f9913e9e43a6f4af62a48e2c0a8f36242abd67552e0e9aeb537f477d135aaa7cfe6b60d70cfc4
+  response:
+    body:
+      string: "\n\n\n<html>\n<head>\n\t<title>\u516C\u958B\u8CC7\u8A0A\u89C0\u6E2C\u7AD9</title>\n\t\n\t\n\t<link
+        href=\"css/css2.css\" rel=\"stylesheet\" type=\"text/css\" Media=\"Screen\"/>
+        \n\t\n\t<script type=\"text/javascript\" src=\"js/mops2.js\"></script>\n\t\n\t<script
+        src='js/outerScript/t100sb02_1_j.js'></script>\n\t\n</head>\n\n<body>\n\n\n<div
+        id=\"div01\" >\n<form action='/mops/web/ajax_t100sb02_1' method='post' onsubmit='return
+        false;' name='fm'>\r\n<input type='hidden' name='firstin' value='true'>\r\n<input
+        type='hidden' name='step' value='10'>\r\n<input type='hidden' name='filename'
+        value='t100sb02_1_20260426_155005601.csv'>\r\n<button style='background-color:transparent;border:0;cursor:pointer;text-decoration:underline;'
+        onclick=\"action='/server-java/t105sb02';submit();\"><img src='images/bu_03.gif'
+        hspace='3' ></button>\r\n</form>\r\n<form action = '/server-java/FileDownLoad'
+        method = 'post' id='fm_fileDownload' name='fm_fileDownload'>\r\n<input type
+        = 'hidden' name = 'step' id = 'step' value = '9'/>\r\n<input type = 'hidden'
+        name = 'filePath' id = 'filePath' value = '/home/html/nas/STR/'/>\r\n<input
+        type = 'hidden' name = 'fileName' id = 'fileName' value = ''/>\r\n<input type
+        = 'hidden' name = 'functionName' id = 'functionName' value = 't100sb02_1'/>\r\n</form>\r\n<form
+        name='form_t100sb02_1' action='/mops/web/ajax_t100sb02_1' method='post' onsubmit='return
+        false;'>\r\n<input type='hidden' name='step' value='0'>\r\n<input type='hidden'
+        name='firstin' value='true'>\r\n<input type='hidden' name='TYPEK' value='sii'>\r\n<input
+        type='hidden' name='colorchg' value=''>\r\n<input type='hidden' name='co_id'>\r\n<input
+        type='hidden' id='URL' name='URL'>\r\n<input type='hidden' id='from' name='from'>\r\n<input
+        type='hidden' id='COMPANY_ID' name='COMPANY_ID'>\r\n<input type='hidden' id='SEQ_NO'
+        name='SEQ_NO'>\r\n<div class='sortBlock'>\r\n<span>\u8ACB\u9078\u64C7\u6392\u5217\u65B9\u5F0F\uFF1A\r\n<input
+        type='radio' id='sortMyTable1' name='sortMyTable' value='1' onclick='ChangeSortTable(0);'
+        checked />\u8B49\u5238\u4EE3\u865F\r\n<input type='radio' id='sortMyTable2'
+        name='sortMyTable' value='2' onclick='ChangeSortTable(2);' />\u53EC\u958B\u6CD5\u4EBA\u8AAA\u660E\u6703\u65E5\u671F\r\n</span>\r\n<br>\r\n<span>\u8ACB\u9078\u64C7\u6392\u5217\u9806\u5E8F\uFF1A\r\n<input
+        type='hidden' id='changeAsc' value='1' />\r\n<input type='radio' id='seq1'
+        name='seq' value='1' onclick='sortTable(0,\"\");' checked />\u8CC7\u6599\u7531\u5C0F\u5230\u5927/\u820A\u5230\u65B0\r\n<input
+        type='radio' id='seq2' name='seq' value='2' onclick='sortTable(0,1);' />\u8CC7\u6599\u7531\u5927\u5230\u5C0F/\u65B0\u5230\u820A\r\n</span>\r\n</div>\r\n<table
+        id='myTable' class='hasBorder'>\r\n<thead style='position:relative;top:0px;'><tr
+        class='tblHead'><th class='tblHead' nowrap rowspan='2'><b>\u516C\u53F8\u4EE3\u865F</b></th><th
+        class='tblHead' nowrap rowspan='2'><b>\u516C\u53F8\u540D\u7A31</b></th><th
+        class='tblHead' nowrap rowspan='2' data-type='date'><b>\u53EC\u958B\u6CD5\u4EBA\u8AAA\u660E\u6703\u65E5\u671F</b></th><th
+        class='tblHead' nowrap rowspan='2'><b>\u53EC\u958B\u6CD5\u4EBA\u8AAA\u660E\u6703\u6642\u9593</b></th><th
+        class='tblHead' nowrap rowspan='2'><b>\u53EC\u958B\u6CD5\u4EBA\u8AAA\u660E\u6703\u5730\u9EDE</b></th><th
+        class='tblHead' nowrap rowspan='2'><b>\u6CD5\u4EBA\u8AAA\u660E\u6703\u64C7\u8981\u8A0A\u606F</b></th><th
+        class='tblHead' nowrap colspan='2'><b>\u6CD5\u4EBA\u8AAA\u660E\u6703\u7C21\u5831\u5167\u5BB9</b></th><th
+        class='tblHead' nowrap rowspan='2'><b>\u516C\u53F8\u7DB2\u7AD9\u662F\u5426\u63D0\u4F9B\u6CD5\u4EBA\u8AAA\u660E\u6703\u76F8\u95DC\u8CC7\u8A0A</b></th><th
+        class='tblHead' nowrap rowspan='2'><b>\u5F71\u97F3\u9023\u7D50\u8CC7\u8A0A</b></th><th
+        class='tblHead' nowrap rowspan='2'><b>\u5176\u4ED6\u61C9\u6558\u660E\u4E8B\u9805</b></th><th
+        class='tblHead' nowrap rowspan='2'><b>\u6B77\u5E74\u6CD5\u4EBA\u8AAA\u660E\u6703</b></th></tr><tr><th
+        class='tblHead' nowrap><b>\u4E2D\u6587\u6A94\u6848</b></th><th class='tblHead'
+        nowrap><b>\u82F1\u6587\u6A94\u6848</b></th></tr></thead>\r\n<tr class='even'
+        data-type='body' >\r\n<td style='text-align:left !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td
+        align='center'>114/01/16</td>\r\n<td align='center'>14:00</td>\r\n<td style='text-align:left
+        !important;'>\u53F0\u5317\u6587\u83EF\u6771\u65B9\u9152\u5E97B2\u6587\u83EF\u5EF3(\u53F0\u5317\u5E02\u677E\u5C71\u5340\u6566\u5316\u5317\u8DEF158\u865F)</td>\r\n<td
+        style='text-align:left !important;'>(1)\u516C\u5E03\u672C\u516C\u53F82024\u5E74\u7B2C4\u5B63\u8CA1\u52D9\u5831\u544A\u53CA2025\u5E74\u7B2C1\u5B63\u696D\u7E3E\u5C55\u671B\u3002(2)\u53C3\u52A0\u65B9\u5F0F\uFF1A\u8ACB\u53C3\u898Bhttps://investor.tsmc.com/chinese/quarterly-results/2024/q4</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250116M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250116M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250116E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250116E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/2024/q4'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/2024/q4</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>\r\n\u540C\u6B65\u6536\u770B\u7DB2\u5740\uFF1A<a
+        target='_blank' href='https://investor.tsmc.com/chinese/quarterly-results/2024/q4'><font
+        color=blue><u>https://investor.tsmc.com/chinese/quarterly-results/2024/q4</u></font></a>\r\n<br>\r\n\u5F71\u97F3\u8CC7\u8A0A\u7DB2\u5740\uFF1A\r\n<a
+        target='_blank' href='https://investor.tsmc.com/chinese/quarterly-results/2024/q4'><font
+        color=blue><u>https://investor.tsmc.com/chinese/quarterly-results/2024/q4</u></font></a>\r\n<br>\r\n</td>\r\n<td
+        style='text-align:left !important;'>\u7121\u3002</td>\r\n<td align='center'><input
+        type='button' value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='odd' data-type='body' >\r\n<td style='text-align:left
+        !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td align='center'>114/02/17
+        \u81F3 114/02/18</td>\r\n<td align='center'>13:00</td>\r\n<td style='text-align:left
+        !important;'>\u53F0\u5317\u541B\u6085\u9152\u5E97</td>\r\n<td style='text-align:left
+        !important;'>\u672C\u516C\u53F8\u53D7\u9080\u53C3\u52A0\u6469\u6839\u5927\u901A\u8B49\u5238\u6240\u8209\u8FA6\u4E4B\u300EJ.P.
+        Morgan Taiwan CEO-CFO Conference\u300F\uFF0C\u6703\u4E2D\u5C31\u672C\u516C\u53F81/16\u6CD5\u8AAA\u6703\u5DF2\u516C\u958B\u4E4B\u8CA1\u52D9\u6578\u5B57\u3001\u7D93\u71DF\u7E3E\u6548\u7B49\u76F8\u95DC\u8CC7\u8A0A\u9032\u884C\u8AAA\u660E\u3002</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250116M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250116M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250116E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250116E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>&nbsp;</td>\r\n<td style='text-align:left
+        !important;'>\u7121\u3002</td>\r\n<td align='center'><input type='button'
+        value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='even' data-type='body' >\r\n<td
+        style='text-align:left !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td
+        align='center'>114/03/04 \u81F3 114/03/07</td>\r\n<td align='center'>00:30</td>\r\n<td
+        style='text-align:left !important;'>Palace Hotel, San Francisco</td>\r\n<td
+        style='text-align:left !important;'>\u672C\u516C\u53F8\u53D7\u9080\u53C3\u52A0\u6469\u6839\u58EB\u4E39\u5229\u8B49\u5238\u6240\u8209\u8FA6\u4E4B\u300EMorgan
+        Stanley Technology, Media &amp; Telecom Conference\u300F\uFF0C\u6703\u4E2D\u5C31\u672C\u516C\u53F81/16\u6CD5\u8AAA\u6703\u5DF2\u516C\u958B\u4E4B\u8CA1\u52D9\u6578\u5B57\u3001\u7D93\u71DF\u7E3E\u6548\u7B49\u76F8\u95DC\u8CC7\u8A0A\u9032\u884C\u8AAA\u660E\u3002</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250116M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250116M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250116E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250116E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>&nbsp;</td>\r\n<td style='text-align:left
+        !important;'>\u7121\u3002</td>\r\n<td align='center'><input type='button'
+        value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='odd' data-type='body' >\r\n<td style='text-align:left
+        !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td align='center'>114/03/18</td>\r\n<td
+        align='center'>09:00</td>\r\n<td style='text-align:left !important;'>\u53F0\u5317\u541B\u6085\u9152\u5E97</td>\r\n<td
+        style='text-align:left !important;'>\u672C\u516C\u53F8\u53D7\u9080\u53C3\u52A0\u7F8E\u9280\u8B49\u5238\u6240\u8209\u8FA6\u4E4B\u300E2025
+        Asia Tech Conference\u300F\uFF0C\u6703\u4E2D\u5C31\u672C\u516C\u53F81/16\u6CD5\u8AAA\u6703\u5DF2\u516C\u958B\u4E4B\u8CA1\u52D9\u6578\u5B57\u3001\u7D93\u71DF\u7E3E\u6548\u7B49\u76F8\u95DC\u8CC7\u8A0A\u9032\u884C\u8AAA\u660E\u3002</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250116M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250116M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250116E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250116E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>&nbsp;</td>\r\n<td style='text-align:left
+        !important;'>\u7121\u3002</td>\r\n<td align='center'><input type='button'
+        value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='even' data-type='body' >\r\n<td
+        style='text-align:left !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td
+        align='center'>114/04/17</td>\r\n<td align='center'>14:00</td>\r\n<td style='text-align:left
+        !important;'>\u7DDA\u4E0A\u6CD5\u8AAA\u6703</td>\r\n<td style='text-align:left
+        !important;'>(1)\u516C\u5E03\u672C\u516C\u53F82025\u5E74\u7B2C1\u5B63\u8CA1\u52D9\u5831\u544A\u53CA2025\u5E74\u7B2C2\u5B63\u696D\u7E3E\u5C55\u671B\u3002(2)\u53C3\u52A0\u65B9\u5F0F\uFF1A\u8ACB\u53C3\u898Bhttps://investor.tsmc.com/chinese/quarterly-results/2025/q1</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250417M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250417M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250417E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250417E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/2025/q1'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/2025/q1</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>\r\n\u540C\u6B65\u6536\u770B\u7DB2\u5740\uFF1A<a
+        target='_blank' href='https://investor.tsmc.com/chinese/quarterly-results/2025/q1'><font
+        color=blue><u>https://investor.tsmc.com/chinese/quarterly-results/2025/q1</u></font></a>\r\n<br>\r\n\u5F71\u97F3\u8CC7\u8A0A\u7DB2\u5740\uFF1A\r\n<a
+        target='_blank' href='https://investor.tsmc.com/chinese/quarterly-results/2025/q1'><font
+        color=blue><u>https://investor.tsmc.com/chinese/quarterly-results/2025/q1</u></font></a>\r\n<br>\r\n</td>\r\n<td
+        style='text-align:left !important;'>\u7121\u3002</td>\r\n<td align='center'><input
+        type='button' value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='odd' data-type='body' >\r\n<td style='text-align:left
+        !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td align='center'>114/04/25</td>\r\n<td
+        align='center'>01:00</td>\r\n<td style='text-align:left !important;'>\u7F8E\u570B\u52A0\u5DDE</td>\r\n<td
+        style='text-align:left !important;'>\u672C\u516C\u53F8\u5C07\u8209\u8FA6\u300ETSMC
+        2025 Investor Day\u300F\uFF0C\u6703\u4E2D\u5C31\u672C\u516C\u53F84/17\u6CD5\u8AAA\u6703\u5DF2\u516C\u958B\u4E4B\u8CA1\u52D9\u6578\u5B57\u3001\u7D93\u71DF\u7E3E\u6548\u7B49\u76F8\u95DC\u8CC7\u8A0A\u9032\u884C\u8AAA\u660E\u3002</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250417M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250417M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250417E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250417E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>&nbsp;</td>\r\n<td style='text-align:left
+        !important;'>\u7121\u3002</td>\r\n<td align='center'><input type='button'
+        value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='even' data-type='body' >\r\n<td
+        style='text-align:left !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td
+        align='center'>114/05/13 \u81F3 114/05/15</td>\r\n<td align='center'>21:30</td>\r\n<td
+        style='text-align:left !important;'>The Westin Boston Seaport District</td>\r\n<td
+        style='text-align:left !important;'>\u672C\u516C\u53F8\u53D7\u9080\u53C3\u52A0\u6469\u6839\u5927\u901A\u8B49\u5238\u6240\u8209\u8FA6\u4E4B\u300EJ.P.
+        Morgan 53rd Annual Global Technology, Media and Communications Conference\u300F\uFF0C\u6703\u4E2D\u5C31\u672C\u516C\u53F84/17\u6CD5\u8AAA\u6703\u5DF2\u516C\u958B\u4E4B\u8CA1\u52D9\u6578\u5B57\u3001\u7D93\u71DF\u7E3E\u6548\u7B49\u76F8\u95DC\u8CC7\u8A0A\u9032\u884C\u8AAA\u660E\u3002</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250417M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250417M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250417E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250417E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>&nbsp;</td>\r\n<td style='text-align:left
+        !important;'>\u7121\u3002</td>\r\n<td align='center'><input type='button'
+        value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='odd' data-type='body' >\r\n<td style='text-align:left
+        !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td align='center'>114/05/21</td>\r\n<td
+        align='center'>09:00</td>\r\n<td style='text-align:left !important;'>W Hotel
+        Taipei</td>\r\n<td style='text-align:left !important;'>\u672C\u516C\u53F8\u53D7\u9080\u53C3\u52A0\u82B1\u65D7\u74B0\u7403\u8B49\u5238\u6240\u8209\u8FA6\u4E4B\u300ECiti&#039;s
+        2025 Taiwan Tech Conference\u300F\uFF0C\u6703\u4E2D\u5C31\u672C\u516C\u53F84/17\u6CD5\u8AAA\u6703\u5DF2\u516C\u958B\u4E4B\u8CA1\u52D9\u6578\u5B57\u3001\u7D93\u71DF\u7E3E\u6548\u7B49\u76F8\u95DC\u8CC7\u8A0A\u9032\u884C\u8AAA\u660E\u3002</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250417M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250417M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250417E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250417E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>&nbsp;</td>\r\n<td style='text-align:left
+        !important;'>\u7121\u3002</td>\r\n<td align='center'><input type='button'
+        value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='even' data-type='body' >\r\n<td
+        style='text-align:left !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td
+        align='center'>114/05/27 \u81F3 114/05/29</td>\r\n<td align='center'>09:00</td>\r\n<td
+        style='text-align:left !important;'>FOUR SEASONS HOTEL HONG KONG</td>\r\n<td
+        style='text-align:left !important;'>\u672C\u516C\u53F8\u53D7\u9080\u53C3\u52A0\u745E\u9280\u8B49\u5238\u6240\u8209\u8FA6\u4E4B\u300EAsian
+        Investment Conference 2025\u300F\uFF0C\u6703\u4E2D\u5C31\u672C\u516C\u53F84/17\u6CD5\u8AAA\u6703\u5DF2\u516C\u958B\u4E4B\u8CA1\u52D9\u6578\u5B57\u3001\u7D93\u71DF\u7E3E\u6548\u7B49\u76F8\u95DC\u8CC7\u8A0A\u9032\u884C\u8AAA\u660E\u3002</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250417M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250417M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250417E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250417E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>\r\n\u5F71\u97F3\u8CC7\u8A0A\u7DB2\u5740\uFF1A\r\n<a
+        target='_blank' href='https://investor.tsmc.com/sites/ir/2025-05/TSMC%202025.mp3'><font
+        color=blue><u>https://investor.tsmc.com/sites/ir/2025-05/TSMC%202025.mp3</u></font></a>\r\n<br>\r\n</td>\r\n<td
+        style='text-align:left !important;'>\u7121\u3002</td>\r\n<td align='center'><input
+        type='button' value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='odd' data-type='body' >\r\n<td style='text-align:left
+        !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td align='center'>114/07/17</td>\r\n<td
+        align='center'>14:00</td>\r\n<td style='text-align:left !important;'>\u53F0\u5317\u6587\u83EF\u6771\u65B9\u9152\u5E97B2
+        \u6587\u83EF\u5EF3\uFF08\u53F0\u5317\u5E02\u677E\u5C71\u5340\u6566\u5316\u5317\u8DEF158\u865F\uFF09</td>\r\n<td
+        style='text-align:left !important;'>(1)\u516C\u5E03\u672C\u516C\u53F82025\u5E74\u7B2C2\u5B63\u8CA1\u52D9\u5831\u544A\u53CA2025\u5E74\u7B2C3\u5B63\u696D\u7E3E\u5C55\u671B\u3002(2)\u53C3\u52A0\u65B9\u5F0F\uFF1A\u8ACB\u53C3\u898Bhttps://investor.tsmc.com/chinese/quarterly-results/2025/q2</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250721M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250721M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250721E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250721E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/2025/q2'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/2025/q2</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>\r\n\u540C\u6B65\u6536\u770B\u7DB2\u5740\uFF1A<a
+        target='_blank' href='https://investor.tsmc.com/chinese/quarterly-results/2025/q2'><font
+        color=blue><u>https://investor.tsmc.com/chinese/quarterly-results/2025/q2</u></font></a>\r\n<br>\r\n\u5F71\u97F3\u8CC7\u8A0A\u7DB2\u5740\uFF1A\r\n<a
+        target='_blank' href='https://investor.tsmc.com/chinese/quarterly-results/2025/q2'><font
+        color=blue><u>https://investor.tsmc.com/chinese/quarterly-results/2025/q2</u></font></a>\r\n<br>\r\n</td>\r\n<td
+        style='text-align:left !important;'>\u7121\u3002</td>\r\n<td align='center'><input
+        type='button' value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='even' data-type='body' >\r\n<td
+        style='text-align:left !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td
+        align='center'>114/09/08 \u81F3 114/09/12</td>\r\n<td align='center'>23:10</td>\r\n<td
+        style='text-align:left !important;'>Palace Hotel - San Francisco</td>\r\n<td
+        style='text-align:left !important;'>\u672C\u516C\u53F8\u53D7\u9080\u53C3\u52A0\u7F8E\u5546\u9AD8\u76DB\u8B49\u5238\u6240\u8209\u8FA6\u4E4B\u300EGoldman
+        Sachs Communacopia + Technology Conference 2025\u300F\uFF0C\u6703\u4E2D\u5C31\u672C\u516C\u53F87/17\u6CD5\u8AAA\u6703\u5DF2\u516C\u958B\u4E4B\u8CA1\u52D9\u6578\u5B57\u3001\u7D93\u71DF\u7E3E\u6548\u7B49\u76F8\u95DC\u8CC7\u8A0A\u9032\u884C\u8AAA\u660E\u3002</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250721M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250721M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250721E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250721E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>&nbsp;</td>\r\n<td style='text-align:left
+        !important;'>\u7121\u3002</td>\r\n<td align='center'><input type='button'
+        value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='odd' data-type='body' >\r\n<td style='text-align:left
+        !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td align='center'>114/09/16</td>\r\n<td
+        align='center'>08:00</td>\r\n<td style='text-align:left !important;'>W Hotel
+        Taipei</td>\r\n<td style='text-align:left !important;'>\u672C\u516C\u53F8\u53D7\u9080\u53C3\u52A0\u745E\u9280\u8B49\u5238\u6240\u8209\u8FA6\u4E4B\u300EUBS
+        Taiwan Summit 2025\u300F\uFF0C\u6703\u4E2D\u5C31\u672C\u516C\u53F87/17\u6CD5\u8AAA\u6703\u5DF2\u516C\u958B\u4E4B\u8CA1\u52D9\u6578\u5B57\u3001\u7D93\u71DF\u7E3E\u6548\u7B49\u76F8\u95DC\u8CC7\u8A0A\u9032\u884C\u8AAA\u660E\u3002</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250721M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250721M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020250721E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020250721E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>&nbsp;</td>\r\n<td style='text-align:left
+        !important;'>\u7121\u3002</td>\r\n<td align='center'><input type='button'
+        value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='even' data-type='body' >\r\n<td
+        style='text-align:left !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td
+        align='center'>114/10/16</td>\r\n<td align='center'>14:00</td>\r\n<td style='text-align:left
+        !important;'>\u7DDA\u4E0A\u6CD5\u8AAA\u6703</td>\r\n<td style='text-align:left
+        !important;'>(1)\u516C\u5E03\u672C\u516C\u53F82025\u5E74\u7B2C3\u5B63\u8CA1\u52D9\u5831\u544A\u53CA2025\u5E74\u7B2C4\u5B63\u696D\u7E3E\u5C55\u671B\u3002(2)\u53C3\u52A0\u65B9\u5F0F\uFF1A\u8ACB\u53C3\u898Bhttps://investor.tsmc.com/chinese/quarterly-results/2025/q3</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020251016M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020251016M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020251016E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020251016E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/2025/q3'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/2025/q3</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>\r\n\u540C\u6B65\u6536\u770B\u7DB2\u5740\uFF1A<a
+        target='_blank' href='https://investor.tsmc.com/chinese/quarterly-results/2025/q3'><font
+        color=blue><u>https://investor.tsmc.com/chinese/quarterly-results/2025/q3</u></font></a>\r\n<br>\r\n\u5F71\u97F3\u8CC7\u8A0A\u7DB2\u5740\uFF1A\r\n<a
+        target='_blank' href='https://investor.tsmc.com/chinese/quarterly-results/2025/q3'><font
+        color=blue><u>https://investor.tsmc.com/chinese/quarterly-results/2025/q3</u></font></a>\r\n<br>\r\n</td>\r\n<td
+        style='text-align:left !important;'>\u7121\u3002</td>\r\n<td align='center'><input
+        type='button' value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='odd' data-type='body' >\r\n<td style='text-align:left
+        !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td align='center'>114/11/20
+        \u81F3 114/11/21</td>\r\n<td align='center'>08:30</td>\r\n<td style='text-align:left
+        !important;'>MANDARIN ORIENTAL SINGAPORE</td>\r\n<td style='text-align:left
+        !important;'>\u672C\u516C\u53F8\u53D7\u9080\u53C3\u52A0\u6469\u6839\u58EB\u4E39\u5229\u8B49\u5238\u6240\u8209\u8FA6\u4E4B\u300ETwenty-Fourth
+        Annual Asia Pacific Summit\u300F\uFF0C\u6703\u4E2D\u5C31\u672C\u516C\u53F810/16\u6CD5\u8AAA\u6703\u5DF2\u516C\u958B\u4E4B\u8CA1\u52D9\u6578\u5B57\u3001\u7D93\u71DF\u7E3E\u6548\u7B49\u76F8\u95DC\u8CC7\u8A0A\u9032\u884C\u8AAA\u660E\u3002</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020251016M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020251016M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020251016E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020251016E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>&nbsp;</td>\r\n<td style='text-align:left
+        !important;'>\u7121\u3002</td>\r\n<td align='center'><input type='button'
+        value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='even' data-type='body' >\r\n<td
+        style='text-align:left !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td
+        align='center'>114/11/25</td>\r\n<td align='center'>08:00</td>\r\n<td style='text-align:left
+        !important;'>\u53F0\u5317\u6587\u83EF\u6771\u65B9\u9152\u5E97</td>\r\n<td
+        style='text-align:left !important;'>\u672C\u516C\u53F8\u53D7\u9080\u53C3\u52A0\u82B1\u65D7\u74B0\u7403\u8B49\u5238\u6240\u8209\u8FA6\u4E4B\u300ECiti&#039;s
+        2025 Taiwan Corporate Day\u300F\uFF0C\u6703\u4E2D\u5C31\u672C\u516C\u53F810/16\u6CD5\u8AAA\u6703\u5DF2\u516C\u958B\u4E4B\u8CA1\u52D9\u6578\u5B57\u3001\u7D93\u71DF\u7E3E\u6548\u7B49\u76F8\u95DC\u8CC7\u8A0A\u9032\u884C\u8AAA\u660E\u3002</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020251016M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020251016M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020251016E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020251016E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>&nbsp;</td>\r\n<td style='text-align:left
+        !important;'>\u7121\u3002</td>\r\n<td align='center'><input type='button'
+        value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n<tr class='odd' data-type='body' >\r\n<td style='text-align:left
+        !important;'>2330</td><td>\u53F0\u7A4D\u96FB</td>\r\n<td align='center'>114/12/01
+        \u81F3 114/12/05</td>\r\n<td align='center'>23:55</td>\r\n<td style='text-align:left
+        !important;'>The Phoenician Hotel</td>\r\n<td style='text-align:left !important;'>\u672C\u516C\u53F8\u53D7\u9080\u53C3\u52A0\u745E\u9280\u8B49\u5238\u6240\u8209\u8FA6\u4E4B\u300EUBS
+        Global Technology and AI Conference\u300F\uFF0C\u6703\u4E2D\u5C31\u672C\u516C\u53F810/16\u6CD5\u8AAA\u6703\u5DF2\u516C\u958B\u4E4B\u8CA1\u52D9\u6578\u5B57\u3001\u7D93\u71DF\u7E3E\u6548\u7B49\u76F8\u95DC\u8CC7\u8A0A\u9032\u884C\u8AAA\u660E\u3002</td>\r\n<td
+        style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020251016M001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020251016M001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value=\"233020251016E001.pdf\";document.fm_fileDownload.submit();'><font
+        color='blue'><u>233020251016E001.pdf</u></font></a></td>\r\n<td style='text-align:left
+        !important;'><a href='https://investor.tsmc.com/chinese/quarterly-results/'
+        target='_blink'><font color='blue'><u>https://investor.tsmc.com/chinese/quarterly-results/</u></font></a></td>\r\n<td
+        style='text-align:left !important;'>&nbsp;</td>\r\n<td style='text-align:left
+        !important;'>\u7121\u3002</td>\r\n<td align='center'><input type='button'
+        value='\u67E5\u8A62' onclick='document.form_t100sb02_1.co_id.value=\"2330\";openWindow(this.form
+        ,\"\");'>\r\n</td>\r\n</tr>\r\n</table>\r\n<br>\r\n<div class='pageBtn'>\r\n<input
+        type='button' value='1' style='margin:15px 5px; cursor:pointer;background:
+        #165c98;color: #fff;border: 1px solid #000000;border-radius: 2px;' onclick='page(0);'
+        />\r\n</div>\r\n</form>\r\n<style>\r\ntr[data-page=\"none;\"]{\r\n\tdisplay:
+        none;\r\n}\r\n</style>\r\n<form action='/mops/web/ajax_t100sb02_1' method='post'
+        onsubmit='return false;' name='fm1'>\r\n<input type='hidden' name='firstin'
+        value='true'>\r\n<input type='hidden' name='step' value='10'>\r\n<input type='hidden'
+        name='filename' value='t100sb02_1_20260426_155005601.csv'>\r\n<button style='background-color:transparent;border:0;cursor:pointer;text-decoration:underline;'
+        onclick=\"action='/server-java/t105sb02';submit();\"><img src='images/bu_03.gif'
+        hspace='3' ></button>\r\n</form>\r\n\n</div>\n\n\n</body>\n\n\n\n<script>\n\ttry
+        {\n\t\tif(!document.querySelector('#table01')){\n\t\t\tvar table01 = document.createElement(\"div\");\n\t\t\ttable01.id
+        = \"table01\"; \n\t\t\tdocument.body.appendChild(table01);\n\t\t\tif(document.querySelector(\"#div01\")){\n\t\t\t\ttable01.appendChild(div01);\n\t\t\t};\n\t\t};\n\n\t\tif
+        (document.autoForm!=null && document.autoForm!=undefined && document.autoForm.run.value==''){\n\t\t\tajax1(document.autoForm,'div01');\n\t\t\tdocument.querySelector('form[name=autoForm]').remove();\n\t\t};\n\n\t\tif
+        (document.autoForm1!=null && document.autoForm1!=undefined && document.autoForm1.run.value==''){\n\t\t\tajax1(document.autoForm1,'div01');\n\t\t\tdocument.querySelector('form[name=autoForm1]').remove();\n\t\t};\n\n\t\tif
+        (document.autoRunScript!=null && document.autoRunScript!=undefined && document.autoRunScript.run!=null
+        && document.autoRunScript.run.value!=''){\n\t\t\tlet s = document.autoRunScript.run.value;\n\t\t\tlet
+        script = document.createElement(\"script\");\n\n\t\t\tscript.innerText = s;\n\t\t\tdocument.body.appendChild(script);\n\t\t\tdocument.querySelector('form[name=autoRunScript]
+        > input[name=run]').remove();\n\t\t};\n\n\t\tif (document.autoRunScript1!=null
+        && document.autoRunScript1!=undefined){\n\t\t\tif (document.autoRunScript1.count!=null
+        && document.autoRunScript1.count!=undefined && document.autoRunScript1.count.value!=''){\n\t\t\t\tvar
+        count = parseInt(document.autoRunScript1.count.value);\n\t\t\t\tfor (var i=0;i<count;i++){\n\t\t\t\t\tvar
+        run = eval(\"document.autoRunScript1.run\"+i);\n\t\t\t\t\tif (run!=null &&
+        run!=undefined && run.value!=''){\n\t\t\t\t\t\tvar s = run.value;\n\n\t\t\t\t\t\tvar
+        script = document.createElement(\"script\");\n\t\t\t\t\t\tscript.textContent
+        = s;\n\t\t\t\t\t\tdocument.querySelector(\"body\").appendChild(script);\n\n\t\t\t\t\t\trun.remove();\n\t\t\t\t\t};\n\t\t\t\t};\n\t\t\t}else
+        if (document.autoRunScript1.run!=null && document.autoRunScript1.run!=undefined
+        && document.autoRunScript1.run.value!=''){\n\t\t\t\tvar s = document.autoRunScript1.run.value;\n\t\t\t\ts
+        = htmlEncode(s);\n\t\t\t\tvar script = document.createElement(\"script\");\n\t\t\t\tscript.textContent
+        = s;\n\t\t\t\tdocument.querySelector(\"body\").appendChild(script);\n\n\t\t\t\tdocument.querySelector('form[name=autoRunScript1]
+        > input[name=run]').remove();\n\t\t\t};\n\t\t};\n\t} catch (error) {\n\t\tconsole.error(\"Script
+        Error:\", error);\n\t};\n</script>\n\n\n\n</html>\n"
+    headers:
+      Content-Security-Policy:
+      - frame-ancestors 'self' *.twse.com.tw; script-src 'self' https://*.twse.com.tw
+        http://www.google-analytics.com/ https://www.google-analytics.com/ https://code.jquery.com/
+        https://unpkg.com https://www.gstatic.com https://www.googletagmanager.com
+        'unsafe-inline' 'unsafe-eval';
+      Content-type:
+      - text/html; charset=UTF-8
+      Permissions-Policy:
+      - accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(),
+        microphone=(), payment=(), usb=()
+      Referrer-Policy:
+      - no-referrer
+      Set-Cookie:
+      - jcsession=jHttpSession@be49a6f;Secure;HttpOnly;
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Security-Policy:
+      - frame-ancestors 'self' *.twse.com.tw
+      X-Content-Type-Options:
+      - nosniff
+      X-XSS-Protection:
+      - 1;mode=block
+    status:
+      code: 200
+      message: O.K
+version: 1
