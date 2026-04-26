@@ -7,6 +7,8 @@ from mcp_servers.shared.errors import DataSourceError
 
 from .edgar_client import EdgarClient
 from .schemas import (
+    EarningsRelease,
+    EarningsReleases,
     InsiderTrade,
     InsiderTrades,
     SecFiling,
@@ -19,8 +21,8 @@ from .schemas import (
     UsPriceBar,
     UsPriceHistory,
 )
+from .yfinance_client import fetch_earnings_dates, fetch_financials_block
 from .yfinance_client import fetch_etf_holdings as _yf_etf
-from .yfinance_client import fetch_financials_block
 from .yfinance_client import fetch_price_history as _yf_history
 
 
@@ -110,3 +112,21 @@ async def get_insider_trades(ticker: str, n: int = 10) -> InsiderTrades:
         for r in rows
     ]
     return InsiderTrades(ticker=ticker.upper(), trades=trades)
+
+
+async def get_earnings_press_release(ticker: str) -> EarningsReleases:
+    """Fetch recent earnings dates with EPS estimate vs reported + surprise % for a US company.
+
+    Note: full press release HTML/PDF is on the company's IR page; v2 will parse it.
+    """
+    rows = await fetch_earnings_dates(ticker, limit=8)
+    releases = [
+        EarningsRelease(
+            date=r["date"],
+            eps_estimate=r.get("eps_estimate"),
+            eps_reported=r.get("eps_reported"),
+            surprise_pct=r.get("surprise_pct"),
+        )
+        for r in rows
+    ]
+    return EarningsReleases(ticker=ticker.upper(), releases=releases)

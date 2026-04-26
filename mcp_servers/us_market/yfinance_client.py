@@ -67,6 +67,41 @@ async def fetch_etf_holdings(ticker: str) -> list[dict[str, Any]]:
         raise DataSourceError(source="yfinance", message=str(e)) from e
 
 
+async def fetch_earnings_dates(ticker: str, limit: int = 8) -> list[dict[str, Any]]:
+    def _sync() -> list[dict[str, Any]]:
+        t = yf.Ticker(ticker)
+        df = t.get_earnings_dates(limit=limit)
+        if df is None or df.empty:
+            raise NotFoundError(resource="earnings_dates", identifier=ticker)
+        out: list[dict[str, Any]] = []
+        for idx, row in df.iterrows():
+            out.append(
+                {
+                    "date": idx.strftime("%Y-%m-%d") if hasattr(idx, "strftime") else str(idx),
+                    "eps_estimate": _safe_float(row.get("EPS Estimate")),
+                    "eps_reported": _safe_float(row.get("Reported EPS")),
+                    "surprise_pct": _safe_float(row.get("Surprise(%)")),
+                }
+            )
+        return out
+
+    try:
+        return await asyncio.to_thread(_sync)
+    except NotFoundError:
+        raise
+    except Exception as e:
+        raise DataSourceError(source="yfinance", message=str(e)) from e
+
+
+def _safe_float(v: Any) -> float | None:
+    try:
+        if v is None or v != v:  # NaN
+            return None
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 async def fetch_financials_block(ticker: str, period: str = "annual") -> dict[str, Any]:
     def _sync() -> dict[str, Any]:
         t = yf.Ticker(ticker)
