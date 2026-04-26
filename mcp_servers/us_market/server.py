@@ -70,6 +70,15 @@ async def list_tools() -> list[Tool]:
             },
         ),
         Tool(
+            name="get_etf_holdings",
+            description="Fetch top-10 holdings of a US ETF via yfinance.",
+            inputSchema={
+                "type": "object",
+                "properties": {"ticker": {"type": "string"}},
+                "required": ["ticker"],
+            },
+        ),
+        Tool(
             name="get_sec_filing",
             description=(
                 "Fetch most recent SEC filings (10-K/10-Q/8-K/DEF 14A) for a US company."
@@ -108,6 +117,9 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             ticker=arguments["ticker"], period=arguments.get("period", "3mo")
         )
         return [TextContent(type="text", text=hist.model_dump_json(indent=2))]
+    if name == "get_etf_holdings":
+        holdings = await us_tools.get_etf_holdings(ticker=arguments["ticker"])
+        return [TextContent(type="text", text=holdings.model_dump_json(indent=2))]
     if name == "get_sec_filing":
         filings = await us_tools.get_sec_filing(
             ticker=arguments["ticker"],

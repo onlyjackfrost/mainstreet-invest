@@ -10,11 +10,14 @@ from .schemas import (
     SecFiling,
     SecFilings,
     UsCompanyProfile,
+    UsEtfHolding,
+    UsEtfHoldings,
     UsFinancialPeriod,
     UsFinancials,
     UsPriceBar,
     UsPriceHistory,
 )
+from .yfinance_client import fetch_etf_holdings as _yf_etf
 from .yfinance_client import fetch_financials_block
 from .yfinance_client import fetch_price_history as _yf_history
 
@@ -74,3 +77,14 @@ async def get_price_history(ticker: str, period: str = "3mo") -> UsPriceHistory:
     bars_raw = await _yf_history(ticker, period=period)
     bars = [UsPriceBar(**b) for b in bars_raw]
     return UsPriceHistory(ticker=ticker.upper(), period=period, bars=bars)
+
+
+async def get_etf_holdings(ticker: str) -> UsEtfHoldings:
+    """Fetch top holdings of a US-listed ETF (e.g. VOO, VTI, QQQ) via yfinance.
+
+    Note: yfinance only exposes top-10 holdings. For full constituents use the
+    issuer's site.
+    """
+    rows = await _yf_etf(ticker)
+    holdings = [UsEtfHolding(**r) for r in rows]
+    return UsEtfHoldings(ticker=ticker.upper(), holdings=holdings)

@@ -35,6 +35,38 @@ async def fetch_price_history(ticker: str, period: str = "3mo") -> list[dict[str
         raise DataSourceError(source="yfinance", message=str(e)) from e
 
 
+async def fetch_etf_holdings(ticker: str) -> list[dict[str, Any]]:
+    def _sync() -> list[dict[str, Any]]:
+        t = yf.Ticker(ticker)
+        # yfinance exposes top-10 ETF holdings on .funds_data.top_holdings
+        fd = getattr(t, "funds_data", None)
+        if fd is None:
+            raise NotFoundError(resource="etf_holdings", identifier=ticker)
+        try:
+            df = fd.top_holdings
+        except Exception as e:
+            raise NotFoundError(resource="etf_holdings", identifier=ticker) from e
+        if df is None or df.empty:
+            raise NotFoundError(resource="etf_holdings", identifier=ticker)
+        out: list[dict[str, Any]] = []
+        for sym, row in df.iterrows():
+            out.append(
+                {
+                    "holding_ticker": str(sym),
+                    "name": str(row.get("Name", "")) or None,
+                    "weight_pct": float(row.get("Holding Percent", 0.0)) * 100,
+                }
+            )
+        return out
+
+    try:
+        return await asyncio.to_thread(_sync)
+    except NotFoundError:
+        raise
+    except Exception as e:
+        raise DataSourceError(source="yfinance", message=str(e)) from e
+
+
 async def fetch_financials_block(ticker: str, period: str = "annual") -> dict[str, Any]:
     def _sync() -> dict[str, Any]:
         t = yf.Ticker(ticker)
