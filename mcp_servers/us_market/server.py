@@ -99,6 +99,18 @@ async def list_tools() -> list[Tool]:
             },
         ),
         Tool(
+            name="get_earnings_press_release",
+            description=(
+                "Fetch recent earnings dates and EPS surprise for a US company "
+                "(yfinance)."
+            ),
+            inputSchema={
+                "type": "object",
+                "properties": {"ticker": {"type": "string"}},
+                "required": ["ticker"],
+            },
+        ),
+        Tool(
             name="get_sec_filing",
             description=(
                 "Fetch most recent SEC filings (10-K/10-Q/8-K/DEF 14A) for a US company."
@@ -145,6 +157,9 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             ticker=arguments["ticker"], n=arguments.get("n", 10)
         )
         return [TextContent(type="text", text=trades.model_dump_json(indent=2))]
+    if name == "get_earnings_press_release":
+        releases = await us_tools.get_earnings_press_release(ticker=arguments["ticker"])
+        return [TextContent(type="text", text=releases.model_dump_json(indent=2))]
     if name == "get_sec_filing":
         filings = await us_tools.get_sec_filing(
             ticker=arguments["ticker"],

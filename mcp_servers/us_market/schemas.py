@@ -100,3 +100,19 @@ class InsiderTrades(BaseModel):
 
     ticker: str
     trades: list[InsiderTrade]
+
+
+class EarningsRelease(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    date: str  # YYYY-MM-DD
+    eps_estimate: float | None
+    eps_reported: float | None
+    surprise_pct: float | None
+
+
+class EarningsReleases(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ticker: str
+    releases: list[EarningsRelease]
