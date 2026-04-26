@@ -79,6 +79,35 @@ async def list_tools() -> list[Tool]:
                 "required": ["ticker"],
             },
         ),
+        Tool(
+            name="get_price_history",
+            description="Fetch OHLCV daily bars for a TW ticker via yfinance (Yahoo Finance).",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "ticker": {
+                        "type": "string",
+                        "description": "TW ticker, e.g. '2330' or '2330.TW'",
+                    },
+                    "period": {
+                        "type": "string",
+                        "default": "3mo",
+                        "enum": [
+                            "1mo",
+                            "3mo",
+                            "6mo",
+                            "1y",
+                            "2y",
+                            "5y",
+                            "10y",
+                            "ytd",
+                            "max",
+                        ],
+                    },
+                },
+                "required": ["ticker"],
+            },
+        ),
     ]
 
 
@@ -104,6 +133,11 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             ticker=arguments["ticker"], years=arguments.get("years", 10)
         )
         return [TextContent(type="text", text=div.model_dump_json(indent=2))]
+    if name == "get_price_history":
+        hist = await tw_tools.get_price_history(
+            ticker=arguments["ticker"], period=arguments.get("period", "3mo")
+        )
+        return [TextContent(type="text", text=hist.model_dump_json(indent=2))]
     raise ValueError(f"unknown tool: {name}")
 
 
