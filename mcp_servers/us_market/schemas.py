@@ -31,3 +31,22 @@ class UsFinancials(BaseModel):
     ticker: str
     period: Literal["annual", "quarterly"]
     periods: list[UsFinancialPeriod]
+
+
+class SecFiling(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    accession_number: str
+    form_type: str
+    filed_date: str
+    period_of_report: str | None
+    primary_document: str
+    primary_doc_url: str
+
+
+class SecFilings(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    ticker: str
+    form_type: str
+    filings: list[SecFiling]
