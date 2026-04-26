@@ -1,0 +1,75 @@
+"""SEC EDGAR client. Free; requires User-Agent."""
+from __future__ import annotations
+
+from contextlib import AsyncExitStack
+from typing import Any
+
+import httpx
+
+from mcp_servers.shared.errors import DataSourceError, NotFoundError, RateLimitError
+from mcp_servers.shared.http import build_client
+from mcp_servers.shared.logging import get_logger
+from mcp_servers.shared.ratelimit import TokenBucket
+
+log = get_logger("us_market")
+EDGAR_BASE = "https://data.sec.gov"
+EDGAR_WWW = "https://www.sec.gov"
+# SEC requires identifying User-Agent with a contact (email-like). The default
+# project UA does not include one and triggers 403 from the Akamai edge, so we
+# override it at the client layer for EDGAR-bound requests.
+EDGAR_USER_AGENT = "mainstreet-invest/0.1.0 contact@mainstreet-invest.local"
+
+
+class EdgarClient:
+    def __init__(self) -> None:
+        self._stack = AsyncExitStack()
+        self._client: httpx.AsyncClient | None = None
+        # SEC asks <=10 req/s sustained; we stay under.
+        self._bucket = TokenBucket(rate_per_second=8.0, capacity=8)
+        self._ticker_to_cik: dict[str, str] | None = None
+
+    async def __aenter__(self) -> EdgarClient:
+        self._client = await self._stack.enter_async_context(build_client(scope="us_market"))
+        # SEC's edge rejects the default project UA; override with a contactful UA.
+        self._client.headers["User-Agent"] = EDGAR_USER_AGENT
+        return self
+
+    async def __aexit__(self, *exc: Any) -> None:
+        await self._stack.aclose()
+
+    async def _get_json(self, url: str) -> Any:
+        assert self._client is not None, "use EdgarClient as async context manager"
+        await self._bucket.acquire()
+        try:
+            r = await self._client.get(url)
+        except httpx.HTTPError as e:
+            raise DataSourceError(source="EDGAR", message=f"network error: {e}") from e
+        if r.status_code == 429:
+            raise RateLimitError(source="EDGAR")
+        if r.status_code == 404:
+            raise NotFoundError(resource="edgar_url", identifier=url)
+        if r.status_code != 200:
+            raise DataSourceError(source="EDGAR", message=f"HTTP {r.status_code}")
+        return r.json()
+
+    async def _load_ticker_index(self) -> dict[str, str]:
+        if self._ticker_to_cik is None:
+            data = await self._get_json(f"{EDGAR_WWW}/files/company_tickers.json")
+            self._ticker_to_cik = {
+                row["ticker"].upper(): f"{int(row['cik_str']):010d}" for row in data.values()
+            }
+        return self._ticker_to_cik
+
+    async def resolve_cik(self, ticker: str) -> str:
+        idx = await self._load_ticker_index()
+        cik = idx.get(ticker.upper())
+        if not cik:
+            raise NotFoundError(resource="ticker", identifier=ticker)
+        return cik
+
+    async def fetch_submissions(self, ticker: str) -> dict[str, Any]:
+        cik = await self.resolve_cik(ticker)
+        result = await self._get_json(f"{EDGAR_BASE}/submissions/CIK{cik}.json")
+        if not isinstance(result, dict):
+            raise DataSourceError(source="EDGAR", message="unexpected payload (not a dict)")
+        return result
